@@ -1,0 +1,60 @@
+# Local dependency environments and Python caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.ruff_cache/
+.mypy_cache/
+
+# Large model files and downloaded runtime binaries
+models/*
+!models/.gitkeep
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+
+# Local user data, raw queries, audit logs, generated test output
+results/*
+!results/.gitkeep
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Browser-saved official HTML / captured source; keep locally for audit
+/data/official_am6h.html
+/data/official_am6h_files/
+
+# Local models
+models/
+*.gguf
+
+# Python environment
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local configuration
+.env
+.env.*
+
+# Generated outputs and audit logs
+results/
+*.jsonl
+
+
+# Python package metadata
+*.egg-info/

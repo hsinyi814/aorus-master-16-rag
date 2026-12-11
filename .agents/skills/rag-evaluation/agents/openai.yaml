@@ -1,0 +1,3 @@
+interface:
+  display_name: "RAG Evaluation"
+  short_description: "Run reproducible retrieval, answer, safety, and inference evaluations"

@@ -1,0 +1,608 @@
+{
+  "methodology": {
+    "evidence_pass": "precheck behavior + expected field hit + strict SKU isolation; NOT generated accuracy",
+    "answer_pass_heuristic": "required/forbidden terms with limited number equivalence + citation and raw-format check; NOT semantic factuality review"
+  },
+  "by_kind": {
+    "answerable": {
+      "passed": 19,
+      "total": 19,
+      "rate": 1.0
+    },
+    "unanswerable": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1.0
+    },
+    "ambiguous": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1.0
+    }
+  },
+  "evidence_total": {
+    "passed": 27,
+    "total": 27,
+    "rate": 1.0
+  },
+  "cases": [
+    {
+      "id": "A01",
+      "question": "BZH 的 GPU 是什麼？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nBZH 的 GPU 是 NVIDIA GeForce RTX 5090 Laptop GPU，配備 24GB GDDR7 記憶體，最大顯示晶片功率為 175W，支持 Dynamic Boost [SPEC-013]。[SPEC-013]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A02",
+      "question": "Which graphics card is in BYH?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-007"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe graphics card in BYH is NVIDIA GeForce RTX 5080 Laptop GPU [SPEC-014].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A03",
+      "question": "BXH 的 GPU VRAM 是多少？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-015",
+        "SPEC-003"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "BXH 的顯示卡記憶體為 12GB GDDR7 [SPEC-015]。",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A04",
+      "question": "AM6H 螢幕的刷新率是多少？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-002"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nAM6H 螢幕的刷新率是 240Hz [SPEC-002].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A05",
+      "question": "Display resolution?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-002"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nDisplay resolution: 16-inch 16:10 OLED WQXGA 2560x1600 [SPEC-002]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A06",
+      "question": "How much RAM does it support?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-003"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe product supports up to 64GB of RAM, featuring DDR5 5600MHz memory modules, with two SO-DIMM sockets. [SPEC-003]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A07",
+      "question": "記憶體有幾個 SO-DIMM 插槽？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-003"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\n該產品有兩個 SO-DIMM 插槽 [SPEC-003].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A08",
+      "question": "Can I install an additional SSD?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-004"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nYes, you can install an additional SSD in the M.2 slot of the AM6H configuration. The motherboard supports up to four PCIe NVMe M.2 SSDs, with regional differences applying. [SPEC-004]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A09",
+      "question": "左側有 Thunderbolt 5 嗎？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-005"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "左側配備 Thunderbolt 5 [SPEC-005]。",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A10",
+      "question": "右側的 Thunderbolt 是哪一代？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-006"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "右側配備 Thunderbolt 4 [SPEC-006]。",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A11",
+      "question": "What is the battery capacity?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-007"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe battery capacity is Li-ion 99Wh. [SPEC-007]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A12",
+      "question": "330W adapter 的輸出額定功率是？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-008"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "官方規格將變壓器標示為 330W AC Adapter [SPEC-008]；未列出電壓與電流的詳細額定輸出值。",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A13",
+      "question": "How heavy is the laptop?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-009",
+        "SPEC-012"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe laptop weight is approximately 2.5 kg for all AM6H configurations [SPEC-009].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A14",
+      "question": "機身長寬高是多少？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-010"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\n機身長寬高為 357 x 254 x 23~29.9 mm。[SPEC-010]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A15",
+      "question": "Does the laptop support Wi-Fi 7?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-011"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe laptop supports Wi-Fi 7 as specified by the product evidence, which states it includes Wi-Fi 7 (802.11be 2x2) [SPEC-011].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A16",
+      "question": "視訊鏡頭支援 Windows Hello 嗎？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-012"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\n是的，視訊鏡頭支援 Windows Hello 面認證。[SPEC-012]",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A17",
+      "question": "Does BZH have 24GB graphics memory?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-013",
+        "SPEC-003"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "BZH graphics memory is 24GB GDDR7 [SPEC-013].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A18",
+      "question": "BYH 的顯示卡記憶體是多少？",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "precheck": false,
+      "answer_source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "A19",
+      "question": "BZH 的 graphics model?",
+      "kind": "answerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "precheck": false,
+      "answer_source": "llm",
+      "answer": "\n\nThe graphics model for the BZH configuration is NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013].",
+      "grading": {
+        "pass_": true,
+        "missing_terms": [],
+        "forbidden_present": [],
+        "raw_internal_format": false,
+        "missing_citation": false
+      },
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "U01",
+      "question": "How much does the AC adapter weigh?",
+      "kind": "unanswerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-008"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "The official specifications do not provide enough information to answer this question.",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "U02",
+      "question": "變壓器重量是多少公斤？",
+      "kind": "unanswerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-008"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "U03",
+      "question": "BZH 玩 Cyberpunk 有多少 FPS?",
+      "kind": "unanswerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "U04",
+      "question": "BZH Cinebench 跑分多少？",
+      "kind": "unanswerable",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-013",
+        "SPEC-004"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "M01",
+      "question": "Which GPU does AM6H have?",
+      "kind": "ambiguous",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-007"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "AM6H has different GPU configurations. Please specify BZH, BYH, or BXH.",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "M02",
+      "question": "這系列的 GPU 是什麼？",
+      "kind": "ambiguous",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "AM6H 有不同 GPU 配置，請指定 BZH、BYH 或 BXH。",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "M03",
+      "question": "AORUS MASTER 16 AM6H 顯卡規格？",
+      "kind": "ambiguous",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-007",
+        "SPEC-008",
+        "SPEC-002",
+        "SPEC-010"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "AM6H 有不同 GPU 配置，請指定 BZH、BYH 或 BXH。",
+      "answer_pass_heuristic": true
+    },
+    {
+      "id": "M04",
+      "question": "What graphics processor comes with it?",
+      "kind": "ambiguous",
+      "evidence_pass": true,
+      "precheck_pass": true,
+      "field_pass": true,
+      "sku_pass": true,
+      "evidence_ids": [
+        "SPEC-001",
+        "SPEC-007"
+      ],
+      "precheck": true,
+      "answer_source": "precheck",
+      "answer": "AM6H has different GPU configurations. Please specify BZH, BYH, or BXH.",
+      "answer_pass_heuristic": true
+    }
+  ],
+  "generated_answer_heuristic": {
+    "passed": 27,
+    "total": 27,
+    "rate": 1.0
+  }
+}

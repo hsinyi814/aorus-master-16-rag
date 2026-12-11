@@ -1,0 +1,226 @@
+{
+  "methodology": {
+    "ttft": "generation-call start to first VISIBLE emitted text; excludes retrieval and model loading",
+    "tps": "(estimated visible answer tokens - 1) / time from first visible text to stream end; approximate, not engine token telemetry",
+    "gpu_memory": "maximum nvidia-smi whole-GPU memory.used during periodic sampling; may miss spikes and includes other processes",
+    "ram": "peak Python process resident set size (RSS) sampled periodically, not total system RAM",
+    "model_load": "separately measured wall time; may be affected by disk cache",
+    "not_4gb_proof": "results on a 6GB GPU do NOT establish deployment on an actual 4GB GPU"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.2",
+    "model_filename": "Qwen3-1.7B-Q4_K_M.gguf",
+    "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+    "gpu_layers_requested": 99,
+    "context_size": 2048,
+    "top_k": 4,
+    "warmup_runs": 1,
+    "repeats": 3,
+    "resource_sample_interval_s": 0.2,
+    "gpu_query_available": true
+  },
+  "model_load_ms": 1014.16,
+  "resource": {
+    "peak_process_rss_mib_sampled": 1724.36328125,
+    "peak_whole_gpu_used_mib_sampled": 1812.0,
+    "gpu_sample_count": 21
+  },
+  "samples": [
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "\n\nBZH 的 GPU 是 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013].",
+      "status": "generated",
+      "retrieval_ms": 0.18289999570697546,
+      "ttft_ms": 26.840299949981272,
+      "response_ms": 176.00510001648217,
+      "visible_tokens_estimate": 24,
+      "visible_tps_estimate": 154.40417775542554,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB of DDR5 memory, operating at a frequency of 5600MHz. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.2316000172868371,
+      "ttft_ms": 67.02640000730753,
+      "response_ms": 331.6144000273198,
+      "visible_tokens_estimate": 43,
+      "visible_tps_estimate": 158.88472004802088,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH variant of the AORUS MASTER 16 AM6H comes with a NVIDIA GeForce RTX 5080 Laptop GPU. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.20410004071891308,
+      "ttft_ms": 45.40250007994473,
+      "response_ms": 296.570900012739,
+      "visible_tokens_estimate": 41,
+      "visible_tps_estimate": 159.3970964335978,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "\n\n[SPEC-006] SKU=ALL / 右側連接埠 right-side ports: USB-C Thunderbolt 4 (USB4, DisplayPort 1.4, PD 3.0)  \nYes, the right-side ports include a USB-C Thunderbolt 4 port.",
+      "status": "generated",
+      "retrieval_ms": 0.17359992489218712,
+      "ttft_ms": 48.636100022122264,
+      "response_ms": 448.3602999243885,
+      "visible_tokens_estimate": 62,
+      "visible_tps_estimate": 152.67806080231145,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "官方規格資料未提供足以確認這個問題的資訊。 / The official specifications do not establish this answer.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.1824999926611781,
+      "ttft_ms": null,
+      "response_ms": 0.192799954675138,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    },
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "\n\nBZH 的 GPU 是 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013].",
+      "status": "generated",
+      "retrieval_ms": 0.0849999487400055,
+      "ttft_ms": 42.47119999490678,
+      "response_ms": 189.01490001007915,
+      "visible_tokens_estimate": 24,
+      "visible_tps_estimate": 157.05726573939071,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB of RAM, configured in two SO-DIMM sockets, with a maximum speed of 5600MHz. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.2172000240534544,
+      "ttft_ms": 43.76609995961189,
+      "response_ms": 356.86379997059703,
+      "visible_tokens_estimate": 50,
+      "visible_tps_estimate": 156.61571967665205,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH variant of the AORUS MASTER 16 AM6H features a NVIDIA GeForce RTX 5080 Laptop GPU. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.19340007565915585,
+      "ttft_ms": 45.06169992964715,
+      "response_ms": 294.0314000006765,
+      "visible_tokens_estimate": 40,
+      "visible_tps_estimate": 156.77761698799316,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "\n\n[SPEC-006] SKU=ALL / 右側連接埠 right-side ports: USB-C Thunderbolt 4 (USB4, DisplayPort 1.4, PD 3.0)  \nYes, the right-side ports include a USB-C Thunderbolt 4 port.",
+      "status": "generated",
+      "retrieval_ms": 0.16440008766949177,
+      "ttft_ms": 47.452200087718666,
+      "response_ms": 450.48960007261485,
+      "visible_tokens_estimate": 62,
+      "visible_tps_estimate": 151.41860616715672,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "官方規格資料未提供足以確認這個問題的資訊。 / The official specifications do not establish this answer.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.20050001330673695,
+      "ttft_ms": null,
+      "response_ms": 0.2109999768435955,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    },
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "\n\nBZH 的 GPU 是 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013].",
+      "status": "generated",
+      "retrieval_ms": 0.08130003698170185,
+      "ttft_ms": 43.204399989917874,
+      "response_ms": 191.67580001521856,
+      "visible_tokens_estimate": 24,
+      "visible_tps_estimate": 155.0138906127933,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB of DDR5 memory, operating at a frequency of 5600MHz. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.2332000294700265,
+      "ttft_ms": 43.548300047405064,
+      "response_ms": 310.9589000232518,
+      "visible_tokens_estimate": 43,
+      "visible_tps_estimate": 157.2067504805078,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH variant of the AORUS MASTER 16 AM6H features a NVIDIA GeForce RTX 5080 Laptop GPU. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.20610005594789982,
+      "ttft_ms": 45.31299998052418,
+      "response_ms": 291.51959996670485,
+      "visible_tokens_estimate": 40,
+      "visible_tps_estimate": 158.54721968395214,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "\n\n[SPEC-006] 右側有 Thunderbolt 4 嗎？  \n官方證據顯示右側連接埠為 USB-C Thunderbolt 4（USB4, DisplayPort 1.4, PD 3.0）[SPEC-006]。",
+      "status": "generated",
+      "retrieval_ms": 0.15650002751499414,
+      "ttft_ms": 46.76499997731298,
+      "response_ms": 448.05640005506575,
+      "visible_tokens_estimate": 62,
+      "visible_tps_estimate": 152.07453345640295,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "官方規格資料未提供足以確認這個問題的資訊。 / The official specifications do not establish this answer.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.18860003910958767,
+      "ttft_ms": null,
+      "response_ms": 0.19560009241104126,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    }
+  ]
+}

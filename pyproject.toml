@@ -1,0 +1,20 @@
+[project]
+name = "aorus-rag-original"
+version = "0.1.0"
+description = "Independent evidence-first local RAG baseline for AORUS MASTER 16 AM6H"
+requires-python = ">=3.11,<3.14"
+dependencies = ["beautifulsoup4>=4.12,<5", "numpy>=1.26,<3", "requests>=2.32,<3", "llama-cpp-python==0.3.37", "psutil>=6,<9"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

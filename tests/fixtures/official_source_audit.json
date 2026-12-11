@@ -1,0 +1,194 @@
+{
+  "pass": false,
+  "issues": [],
+  "snapshot_record_count": 15,
+  "html_sha256": "0e6bb0f992e8dcdf39330c3c53a5214947034e4adbcef74a2d22b7d22540b60a",
+  "official_product_heading_found": true,
+  "candidate_records": [
+    {
+      "variant": "ALL",
+      "field": "adapter",
+      "label": "變壓器",
+      "value": "330W AC Adapter"
+    },
+    {
+      "variant": "ALL",
+      "field": "battery",
+      "label": "電池",
+      "value": "Li-ion 99Wh"
+    },
+    {
+      "variant": "ALL",
+      "field": "camera",
+      "label": "視訊鏡頭",
+      "value": "FHD (1080p) IR Webcam Build-in array Microphone Support Windows Hello Face Authentication"
+    },
+    {
+      "variant": "ALL",
+      "field": "color",
+      "label": "顏色",
+      "value": "Dark Tide"
+    },
+    {
+      "variant": "ALL",
+      "field": "cpu",
+      "label": "中央處理器",
+      "value": "Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)"
+    },
+    {
+      "variant": "ALL",
+      "field": "dimension",
+      "label": "尺寸",
+      "value": "357 x 254 x 23~29.9 mm *The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "display",
+      "label": "顯示器",
+      "value": "16\" 16:10 OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1 NVIDIA® G-SYNC® NVIDIA® Advanced Optimus VESA DisplayHDR True Black 500 VESA ClearMR 10000 Pantone® Validated TÜV Rheinland Low Blue Light Dolby Vision®"
+    },
+    {
+      "variant": "BZH",
+      "field": "gpu",
+      "label": "顯示晶片",
+      "value": "NVIDIA® GeForce RTX™ 5090 Laptop GPU 24GB GDDR7 175W Maximum Graphics Power with Dynamic Boost* AI Boost : 1797 MHz (1597 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    },
+    {
+      "variant": "BYH",
+      "field": "gpu",
+      "label": "顯示晶片",
+      "value": "NVIDIA® GeForce RTX™ 5080 Laptop GPU 16GB GDDR7 175W Maximum Graphics Power with Dynamic Boost* AI Boost : 1902 MHz (1702 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    },
+    {
+      "variant": "BXH",
+      "field": "gpu",
+      "label": "顯示晶片",
+      "value": "NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU 12GB GDDR7 140W Maximum Graphics Power with Dynamic Boost* AI Boost : 1962 MHz (1762 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    },
+    {
+      "variant": "ALL",
+      "field": "memory",
+      "label": "記憶體",
+      "value": "Up to 64GB DDR5 5600MHz * 2x SO-DIMM sockets for expansion"
+    },
+    {
+      "variant": "ALL",
+      "field": "ports_left",
+      "label": "連接埠 / ports_left",
+      "value": "1 x DC in 1 x RJ-45 1 x HDMI 2.1 1 x Type-A support USB3.2 Gen2 1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)"
+    },
+    {
+      "variant": "ALL",
+      "field": "ports_right",
+      "label": "連接埠 / ports_right",
+      "value": "1 x Type-A support USB3.2 Gen2 1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0) 1 x MicroSD (UHS-II) 1 x Audio Jack support mic / headphone combo"
+    },
+    {
+      "variant": "ALL",
+      "field": "storage",
+      "label": "儲存裝置",
+      "value": "1x PCIe Gen5 M.2 slot 1x PCIe Gen4x4 M.2 slots Up to 4TB PCIe NVMe™ M.2 SSD *The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information. **If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info: https://member.aorus.com/global/productwarranty"
+    },
+    {
+      "variant": "ALL",
+      "field": "weight",
+      "label": "重量",
+      "value": "~2.5 kg *The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "wireless",
+      "label": "通訊",
+      "value": "WIFI 7 (802.11be 2x2) LAN: 1G Bluetooth v5.4"
+    }
+  ],
+  "parsed_record_count": 16,
+  "differences_needing_review": [
+    {
+      "variant": "ALL",
+      "field": "cpu",
+      "snapshot_value": "Intel Core Ultra 9 Processor 275HX; 36MB cache; up to 5.4 GHz; 24 cores / 24 threads",
+      "candidate_value": "Intel® Core™ Ultra 9 Processor 275HX (36MB cache, up to 5.4 GHz, 24 cores, 24 threads)"
+    },
+    {
+      "variant": "ALL",
+      "field": "display",
+      "snapshot_value": "16-inch 16:10 OLED WQXGA 2560x1600, 240Hz, 1ms",
+      "candidate_value": "16\" 16:10 OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1 NVIDIA® G-SYNC® NVIDIA® Advanced Optimus VESA DisplayHDR True Black 500 VESA ClearMR 10000 Pantone® Validated TÜV Rheinland Low Blue Light Dolby Vision®"
+    },
+    {
+      "variant": "ALL",
+      "field": "memory",
+      "snapshot_value": "Up to 64GB DDR5 5600MHz; two SO-DIMM sockets",
+      "candidate_value": "Up to 64GB DDR5 5600MHz * 2x SO-DIMM sockets for expansion"
+    },
+    {
+      "variant": "ALL",
+      "field": "storage",
+      "snapshot_value": "One PCIe Gen5 M.2 slot and one PCIe Gen4x4 M.2 slot; up to 4TB PCIe NVMe M.2 SSD (regional differences apply)",
+      "candidate_value": "1x PCIe Gen5 M.2 slot 1x PCIe Gen4x4 M.2 slots Up to 4TB PCIe NVMe™ M.2 SSD *The storage capacity may differ by country and region. Please contact your local dealers or retailers for the latest product information. **If there is any abnormality that cannot be attributed to Gigabyte/AORUS during the warranty period, it is not covered by the warranty. More info: https://member.aorus.com/global/productwarranty"
+    },
+    {
+      "variant": "ALL",
+      "field": "ports_left",
+      "snapshot_value": "DC-in; RJ-45; HDMI 2.1; USB-A 3.2 Gen2; USB-C Thunderbolt 5 (USB4, DisplayPort 2.1, PD 3.0)",
+      "candidate_value": "1 x DC in 1 x RJ-45 1 x HDMI 2.1 1 x Type-A support USB3.2 Gen2 1 x Type-C with Thunderbolt™5 (support USB4, DisplayPort™ 2.1 and Power Delivery 3.0)"
+    },
+    {
+      "variant": "ALL",
+      "field": "ports_right",
+      "snapshot_value": "USB-A 3.2 Gen2; USB-C Thunderbolt 4 (USB4, DisplayPort 1.4, PD 3.0); MicroSD UHS-II; audio combo jack",
+      "candidate_value": "1 x Type-A support USB3.2 Gen2 1 x Type-C with Thunderbolt™4 (support USB4, DisplayPort™ 1.4 and Power Delivery 3.0) 1 x MicroSD (UHS-II) 1 x Audio Jack support mic / headphone combo"
+    },
+    {
+      "variant": "ALL",
+      "field": "adapter",
+      "snapshot_value": "330W AC Adapter; adapter mass is not provided",
+      "candidate_value": "330W AC Adapter"
+    },
+    {
+      "variant": "ALL",
+      "field": "weight",
+      "snapshot_value": "Approximately 2.5 kg (configuration dependent); this is laptop weight, not adapter weight",
+      "candidate_value": "~2.5 kg *The weight of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "dimension",
+      "snapshot_value": "357 x 254 x 23~29.9 mm",
+      "candidate_value": "357 x 254 x 23~29.9 mm *The dimensions of the laptop may vary according to the configuration, manufacturing process and measurement method, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "wireless",
+      "snapshot_value": "Wi-Fi 7 (802.11be 2x2); Bluetooth 5.4; 1G LAN",
+      "candidate_value": "WIFI 7 (802.11be 2x2) LAN: 1G Bluetooth v5.4"
+    },
+    {
+      "variant": "ALL",
+      "field": "camera",
+      "snapshot_value": "FHD 1080p IR webcam; Windows Hello face authentication",
+      "candidate_value": "FHD (1080p) IR Webcam Build-in array Microphone Support Windows Hello Face Authentication"
+    },
+    {
+      "variant": "BZH",
+      "field": "gpu",
+      "snapshot_value": "NVIDIA GeForce RTX 5090 Laptop GPU; 24GB GDDR7; maximum graphics power 175W with Dynamic Boost",
+      "candidate_value": "NVIDIA® GeForce RTX™ 5090 Laptop GPU 24GB GDDR7 175W Maximum Graphics Power with Dynamic Boost* AI Boost : 1797 MHz (1597 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    },
+    {
+      "variant": "BYH",
+      "field": "gpu",
+      "snapshot_value": "NVIDIA GeForce RTX 5080 Laptop GPU; 16GB GDDR7; maximum graphics power 175W with Dynamic Boost",
+      "candidate_value": "NVIDIA® GeForce RTX™ 5080 Laptop GPU 16GB GDDR7 175W Maximum Graphics Power with Dynamic Boost* AI Boost : 1902 MHz (1702 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    },
+    {
+      "variant": "BXH",
+      "field": "gpu",
+      "snapshot_value": "NVIDIA GeForce RTX 5070 Ti Laptop GPU; 12GB GDDR7; maximum graphics power 140W with Dynamic Boost",
+      "candidate_value": "NVIDIA® GeForce RTX™ 5070 Ti Laptop GPU 12GB GDDR7 140W Maximum Graphics Power with Dynamic Boost* AI Boost : 1962 MHz (1762 MHz Boost Clock + 200 MHz OC)* *May vary by scenario"
+    }
+  ],
+  "captured_at_utc": "2026-12-11T04:17:29.941086+00:00",
+  "trusted_evidence_modified": false
+}

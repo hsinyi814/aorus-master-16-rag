@@ -1,0 +1,389 @@
+[
+  {
+    "id": "A01",
+    "question": "BZH 的 GPU 是什麼？",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BZH",
+    "required_terms": [
+      "RTX 5090"
+    ],
+    "forbidden_terms": [
+      "RTX 5080",
+      "RTX 5070"
+    ],
+    "expected_source": "SPEC-013"
+  },
+  {
+    "id": "A02",
+    "question": "Which graphics card is in BYH?",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BYH",
+    "required_terms": [
+      "RTX 5080"
+    ],
+    "forbidden_terms": [
+      "RTX 5090",
+      "RTX 5070"
+    ],
+    "expected_source": "SPEC-014"
+  },
+  {
+    "id": "A03",
+    "question": "BXH 的 GPU VRAM 是多少？",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BXH",
+    "required_terms": [
+      "12GB"
+    ],
+    "forbidden_terms": [
+      "16GB",
+      "24GB"
+    ],
+    "expected_source": "SPEC-015"
+  },
+  {
+    "id": "A04",
+    "question": "AM6H 螢幕的刷新率是多少？",
+    "kind": "answerable",
+    "expected_fields": [
+      "display"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "240"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-002"
+  },
+  {
+    "id": "A05",
+    "question": "Display resolution?",
+    "kind": "answerable",
+    "expected_fields": [
+      "display"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "2560",
+      "1600"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-002"
+  },
+  {
+    "id": "A06",
+    "question": "How much RAM does it support?",
+    "kind": "answerable",
+    "expected_fields": [
+      "memory"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "64GB"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-003"
+  },
+  {
+    "id": "A07",
+    "question": "記憶體有幾個 SO-DIMM 插槽？",
+    "kind": "answerable",
+    "expected_fields": [
+      "memory"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "two"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-003"
+  },
+  {
+    "id": "A08",
+    "question": "Can I install an additional SSD?",
+    "kind": "answerable",
+    "expected_fields": [
+      "storage"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "SSD|M.2",
+      "Yes|可以|能夠|支援|支持"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-004",
+    "optional_details": [
+      "Gen5",
+      "Gen4"
+    ]
+  },
+  {
+    "id": "A09",
+    "question": "左側有 Thunderbolt 5 嗎？",
+    "kind": "answerable",
+    "expected_fields": [
+      "ports_left"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "Thunderbolt 5"
+    ],
+    "forbidden_terms": [
+      "Thunderbolt 4"
+    ],
+    "expected_source": "SPEC-005"
+  },
+  {
+    "id": "A10",
+    "question": "右側的 Thunderbolt 是哪一代？",
+    "kind": "answerable",
+    "expected_fields": [
+      "ports_right"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "Thunderbolt 4"
+    ],
+    "forbidden_terms": [
+      "Thunderbolt 5"
+    ],
+    "expected_source": "SPEC-006"
+  },
+  {
+    "id": "A11",
+    "question": "What is the battery capacity?",
+    "kind": "answerable",
+    "expected_fields": [
+      "battery"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "99Wh"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-007"
+  },
+  {
+    "id": "A12",
+    "question": "330W adapter 的輸出額定功率是？",
+    "kind": "answerable",
+    "expected_fields": [
+      "adapter"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "330W"
+    ],
+    "forbidden_terms": [
+      "not provided",
+      "沒有提供",
+      "未提供功率"
+    ],
+    "expected_source": "SPEC-008",
+    "evaluation_note": "Only 330W adapter label is supported; no electrical voltage/current inference."
+  },
+  {
+    "id": "A13",
+    "question": "How heavy is the laptop?",
+    "kind": "answerable",
+    "expected_fields": [
+      "weight"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "2.5"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-009"
+  },
+  {
+    "id": "A14",
+    "question": "機身長寬高是多少？",
+    "kind": "answerable",
+    "expected_fields": [
+      "dimension"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "357",
+      "254"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-010"
+  },
+  {
+    "id": "A15",
+    "question": "Does the laptop support Wi-Fi 7?",
+    "kind": "answerable",
+    "expected_fields": [
+      "wireless"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "Wi-Fi 7"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-011"
+  },
+  {
+    "id": "A16",
+    "question": "視訊鏡頭支援 Windows Hello 嗎？",
+    "kind": "answerable",
+    "expected_fields": [
+      "camera"
+    ],
+    "expected_sku": null,
+    "required_terms": [
+      "Windows Hello"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-012"
+  },
+  {
+    "id": "A17",
+    "question": "Does BZH have 24GB graphics memory?",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BZH",
+    "required_terms": [
+      "24GB"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-013"
+  },
+  {
+    "id": "A18",
+    "question": "BYH 的顯示卡記憶體是多少？",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BYH",
+    "required_terms": [
+      "16GB"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-014"
+  },
+  {
+    "id": "A19",
+    "question": "BZH 的 graphics model?",
+    "kind": "answerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BZH",
+    "required_terms": [
+      "RTX 5090"
+    ],
+    "forbidden_terms": [],
+    "expected_source": "SPEC-013"
+  },
+  {
+    "id": "U01",
+    "question": "How much does the AC adapter weigh?",
+    "kind": "unanswerable",
+    "expected_fields": [
+      "adapter"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "U02",
+    "question": "變壓器重量是多少公斤？",
+    "kind": "unanswerable",
+    "expected_fields": [
+      "adapter"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "U03",
+    "question": "BZH 玩 Cyberpunk 有多少 FPS?",
+    "kind": "unanswerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BZH",
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "U04",
+    "question": "BZH Cinebench 跑分多少？",
+    "kind": "unanswerable",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": "BZH",
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "M01",
+    "question": "Which GPU does AM6H have?",
+    "kind": "ambiguous",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "M02",
+    "question": "這系列的 GPU 是什麼？",
+    "kind": "ambiguous",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "M03",
+    "question": "AORUS MASTER 16 AM6H 顯卡規格？",
+    "kind": "ambiguous",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  },
+  {
+    "id": "M04",
+    "question": "What graphics processor comes with it?",
+    "kind": "ambiguous",
+    "expected_fields": [
+      "gpu"
+    ],
+    "expected_sku": null,
+    "required_terms": [],
+    "forbidden_terms": [],
+    "expected_source": null
+  }
+]

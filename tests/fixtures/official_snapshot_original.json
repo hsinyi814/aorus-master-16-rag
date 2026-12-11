@@ -1,0 +1,23 @@
+{
+  "source_url": "https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/sp",
+  "source_label": "GIGABYTE Taiwan / AORUS MASTER 16 AM6H / Product Specifications",
+  "captured_on": "2026-12-11",
+  "note": "Small manually verified field-level transcription from official product specification web page. Not a full HTML scrape. Variant names map to the order of the official comparison table; confirm regional SKUs before release.",
+  "records": [
+    {"variant":"ALL","field":"cpu","label":"中央處理器 CPU","value":"Intel Core Ultra 9 Processor 275HX; 36MB cache; up to 5.4 GHz; 24 cores / 24 threads"},
+    {"variant":"ALL","field":"display","label":"螢幕 display","value":"16-inch 16:10 OLED WQXGA 2560x1600, 240Hz, 1ms"},
+    {"variant":"ALL","field":"memory","label":"記憶體 RAM","value":"Up to 64GB DDR5 5600MHz; two SO-DIMM sockets"},
+    {"variant":"ALL","field":"storage","label":"儲存 storage SSD","value":"One PCIe Gen5 M.2 slot and one PCIe Gen4x4 M.2 slot; up to 4TB PCIe NVMe M.2 SSD (regional differences apply)"},
+    {"variant":"ALL","field":"ports_left","label":"左側連接埠 left-side ports","value":"DC-in; RJ-45; HDMI 2.1; USB-A 3.2 Gen2; USB-C Thunderbolt 5 (USB4, DisplayPort 2.1, PD 3.0)"},
+    {"variant":"ALL","field":"ports_right","label":"右側連接埠 right-side ports","value":"USB-A 3.2 Gen2; USB-C Thunderbolt 4 (USB4, DisplayPort 1.4, PD 3.0); MicroSD UHS-II; audio combo jack"},
+    {"variant":"ALL","field":"battery","label":"電池 battery","value":"Li-ion 99Wh"},
+    {"variant":"ALL","field":"adapter","label":"變壓器 adapter","value":"330W AC Adapter; adapter mass is not provided"},
+    {"variant":"ALL","field":"weight","label":"筆電本體重量 laptop weight","value":"Approximately 2.5 kg (configuration dependent); this is laptop weight, not adapter weight"},
+    {"variant":"ALL","field":"dimension","label":"尺寸 dimensions","value":"357 x 254 x 23~29.9 mm"},
+    {"variant":"ALL","field":"wireless","label":"無線網路 connectivity","value":"Wi-Fi 7 (802.11be 2x2); Bluetooth 5.4; 1G LAN"},
+    {"variant":"ALL","field":"camera","label":"視訊鏡頭 webcam","value":"FHD 1080p IR webcam; Windows Hello face authentication"},
+    {"variant":"BZH","field":"gpu","label":"顯示晶片 GPU BZH","value":"NVIDIA GeForce RTX 5090 Laptop GPU; 24GB GDDR7; maximum graphics power 175W with Dynamic Boost"},
+    {"variant":"BYH","field":"gpu","label":"顯示晶片 GPU BYH","value":"NVIDIA GeForce RTX 5080 Laptop GPU; 16GB GDDR7; maximum graphics power 175W with Dynamic Boost"},
+    {"variant":"BXH","field":"gpu","label":"顯示晶片 GPU BXH","value":"NVIDIA GeForce RTX 5070 Ti Laptop GPU; 12GB GDDR7; maximum graphics power 140W with Dynamic Boost"}
+  ]
+}
