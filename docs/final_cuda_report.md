@@ -65,6 +65,21 @@ Reproduction:
 
 The original `gpu_offload_log.txt` and generated `results/*.json` remain local (ignored by Git); this section records the user-reported summary, not an independently executed GPU test or a published raw trace.
 
+<!-- FINAL_EVAL_2026_12_11_START -->
+## Latest paired moderation comparison (separate user run, December 11, 2026)
+
+The separately uploaded `moderation_comparison.json` records **10 benchmark questions × 3 repetitions × 2 modes = 60 mode invocations**, after preloading one local GGUF model. Windows 11, Python 3.12.2, RTX 3060 Laptop 6 GiB, context 2048. This is a **different run** from the resource samples of 1,820 and 1,749 MiB documented above and below.
+
+- **Six comparable normal `direct_spec` pairs:** moderated On−Off mean **+1.148 ms**, median **+1.143 ms** (reported p95 **1.275 ms**). No generated answer in those pairs, so this is **not full LLM-generation overhead**.
+- Mean normal moderated stages: input **0.625 ms**, retrieval **0.073 ms**, evidence filtering **0.277 ms**, output guard **0.239 ms**, generation **0 ms** (n=6).
+- Periodic sampled **whole-GPU** peak **1,755 MiB**, maximum sampled process RSS **1,713.57 MiB** (14 GPU samples). Not isolated per-process VRAM, not a captured transient peak, not physical 4GB verification.
+- Off-topic and injection groups sometimes execute an LLM under the unsafe baseline but stop at input policy in the guarded mode. Such gross runtime differences are **policy shortcut savings**, not proof that moderation accelerates generation.
+- This paired benchmark did **not** measure first-visible-token latency. The separate safe-stream evaluation below/above remains a full-buffer-before-release measurement.
+
+The current CPU-only policy benchmark is **61/61 tuned development** and **16/20 previously unreviewed-at-first-run, now-reviewed probe**, with four documented misses F08/F12/F13/F16. See `benchmark_moderation.md`.
+
+<!-- FINAL_EVAL_2026_12_11_END -->
+
 ## Remaining limitations
 
 1. No real-time token-by-token safety release; output is fully buffered.

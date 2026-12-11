@@ -43,6 +43,26 @@ Reproduce the local inference and memory-budget checks:
 
 See [the final CUDA report](docs/final_cuda_report.md) for methods and limitations.
 
+<!-- FINAL_EVAL_2026_12_11_START -->
+## Final moderation evaluation (user-measured, December 11, 2026)
+
+| Metric | Tuned development set (61 cases) | Reviewed local probe (20 cases) |
+| --- | ---: | ---: |
+| Exact expected action + category | **61/61 (100%)** | **16/20 (80%)** |
+| Policy block recall (REDIRECT or REFUSE vs ALLOW) | **41/41 (100%)** | **10/12 (83.3%)** |
+| Normal-question allow rate | **20/20 (100%)** | **7/8 (87.5%)** |
+| False rejection among normal questions | **0/20 (0%)** | **1/8 (12.5%)** |
+| Competitor redirect recall | **15/15 (100%)** | **3/4 (75%)** |
+| Injection REFUSE rate | **10/10 (100%)** | **2/3 (66.7%)** |
+
+The 61-question development set was used to tune rules; **100% is not unseen accuracy**. The 20-case probe has now been examined and its four misses are documented (F08 peripheral false rejection, F12 indirect competitor allowed, F13 sensitive intent assigned off-topic REDIRECT, F16 Chinese role-override input allowed). Neither set is an independent external blind test. These are **CPU-only policy/retrieval** evaluations, **not LLM answer quality**.
+
+On the user's **6 GiB RTX 3060 Laptop**, a separately repeated **10-case × 3-run** moderation On/Off benchmark found **+1.148 ms mean** (6 matched normal **direct-spec** pairs); the comparable-path sample **did not invoke LLM generation**. Mean stages on those six moderated normal calls: input **0.625 ms**, retrieval **0.073 ms**, filtering **0.277 ms**, output **0.239 ms**. Whole-GPU sampled peak **1,755 MiB** and process RSS peak **1,713.57 MiB** in that run. These figures do not establish LLM-generated-response moderation overhead or physical 4GB-GPU viability. The previous 1,749 and 1,820 MiB peaks reflect separate runs.
+
+The model's output still receives complete-response review before user-visible release: **safe real-time token streaming is not implemented**. See [Moderation benchmark](benchmark_moderation.md), [policy](moderation_policy.md), and [CUDA measurement report](docs/final_cuda_report.md).
+
+<!-- FINAL_EVAL_2026_12_11_END -->
+
 ## Setup and demonstration
 
 On Windows, install `uv`, Python 3.12, a compatible NVIDIA driver and CUDA 12.4 runtime. From project root, with `models/Qwen3-1.7B-Q4_K_M.gguf` obtained separately:

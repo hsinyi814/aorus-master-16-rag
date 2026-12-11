@@ -23,7 +23,7 @@
 - [ ] Label development set vs untuned probe, and heuristic evaluation vs factual accuracy.
 - [ ] Do not call 6GB GPU observation proof of 4GB GPU deployment.
 - [ ] Explain moderated streaming buffers full model output; **not** safe live token streaming.
-- [ ] Mention lack of tracked `uv.lock` (not yet generated on connected device) and separate CUDA wheel dependency.
+- [ ] Confirm `uv.lock` is tracked and current; document that the separately installed CUDA 12.4 `llama-cpp-python` wheel is not pinned by the lockfile.
 - [ ] Read the interview instructions once more and verify all required artifact names and command entrypoints.
 
 ## Minimal Git sequence (after review)

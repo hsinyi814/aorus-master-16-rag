@@ -2,7 +2,7 @@
 
 ## Windows CUDA machine
 
-Observed user's environment: Windows 11, Python 3.12.2, NVIDIA RTX 3060 Laptop (6GB), CUDA Toolkit 12.4, `Qwen3-1.7B-Q4_K_M.gguf`, `llama-cpp-python==0.3.37` CUDA 12.4 wheel, `--gpu-layers 99`, context 2048. `setup_cuda_windows.ps1` uses a prebuilt wheel URL (provenance visible in script) and loads CUDA runtime DLLs. It requires connectivity and space and may be impacted by compatibility changes. `uv.lock` is not provided; `pyproject.toml` pins llama-cpp-python but leaves other dependency ranges. Run `uv lock` on a connected machine and commit it if repeatable dependency-resolution snapshots are required; this does not pin the separately installed CUDA wheel.
+Observed user's environment: Windows 11, Python 3.12.2, NVIDIA RTX 3060 Laptop (6GB), CUDA Toolkit 12.4, `Qwen3-1.7B-Q4_K_M.gguf`, `llama-cpp-python==0.3.37` CUDA 12.4 wheel, `--gpu-layers 99`, context 2048. `setup_cuda_windows.ps1` uses a prebuilt wheel URL (provenance visible in script) and loads CUDA runtime DLLs. It requires connectivity and space and may be impacted by compatibility changes. The repository **tracks `uv.lock`**; use it for reproducible dependency resolution with `uv sync --group dev`. The Windows CUDA installer then replaces the locked `llama-cpp-python` wheel with a separate CUDA 12.4 build, so the lockfile does **not** pin that binary wheel. Inspect `scripts/setup_cuda_windows.ps1`, verify actual GPU offload, and avoid an accidental later resync that replaces the CUDA wheel.
 
 From root: (1) verify `models/Qwen3-1.7B-Q4_K_M.gguf` exists; (2) `scripts/setup_cuda_windows.ps1` on a fresh venv; (3) use the provided scripts or `.venv\Scripts\python.exe` rather than an implicit `uv run` resync.
 
