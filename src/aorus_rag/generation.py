@@ -17,6 +17,16 @@ Do not infer the capacity of an individual SSD slot from an overall maximum stor
 Never append a copy of any evidence source line or full specification record after the answer.
 If evidence lacks the requested fact, clearly say the official source does not specify it.
 Include [SPEC-xxx] citations for supported facts. Be brief.
+Use non-thinking mode and present only the final answer. For display overview questions:
+- Keep technical certification names exactly as written in the evidence.
+- Preserve the source spelling "DCIP-3" when citing the current
+  display evidence. Do not silently normalize or invent a
+  different color-gamut specification.
+- Never describe VESA ClearMR as color accuracy.
+- Never shorten "VESA DisplayHDR True Black 500".
+- Never translate or paraphrase "Pantone Validated".
+- Prefer a concise answer with verified display facts.
+- Finish the answer cleanly with its evidence citation.
 Use non-thinking mode and present only the final answer. /no_think"""
 
 
