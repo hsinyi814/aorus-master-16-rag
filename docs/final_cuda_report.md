@@ -26,7 +26,44 @@ The moderated implementation buffers the **entire** response and validates it be
 
 - Observed max *whole-device* nvidia-smi sample **1820 MiB** across **14** samples; max Python process RSS **1721.6 MiB**.
 - The approximately 1.78 GiB sample is **below a 4 GiB budget**, but measurements are on a **6 GiB GPU**, sampling can miss peaks, and no physical 4 GiB card was tested.
-- The prior user diagnostic `llama_supports_gpu_offload() == False` identified a CPU-only installation. After installing a CUDA wheel, the jump in sampled GPU usage from 68 MiB to 1820 MiB, together with improved generation times, is **consistent with GPU acceleration**. The supplied JSONs do not establish the exact number of layers offloaded. Confirm the loader logs on the deployment machine before claiming complete GPU offload.
+- The prior user diagnostic `llama_supports_gpu_offload() == False` identified a CPU-only installation. After installing a CUDA wheel, the jump in sampled GPU usage from 68 MiB to 1820 MiB, together with improved generation times, is **consistent with GPU acceleration**. The earlier JSONs alone did not establish the number of offloaded layers; the subsequent verbose model-load log confirms 29/29 GPU layers, as detailed below.
+
+## Additional GPU offload confirmation and 4 GiB budget calculation
+
+**Additional user-reported local check (December 11, 2026):** A verbose llama.cpp load on the NVIDIA RTX 3060 Laptop (6GB) with `n_ctx=2048` and `n_gpu_layers=99` printed:
+
+```text
+load_tensors: offloaded 29/29 layers to GPU
+load_tensors:        CUDA0 model buffer size = 1050.43 MiB
+llama_kv_cache:      CUDA0 KV buffer size = 224.00 MiB
+sched_reserve:      CUDA0 compute buffer size = 320.76 MiB
+MODEL_LOADED_SUCCESSFULLY
+```
+
+The loader confirms **29/29 layers offloaded** to CUDA0. These three buffers total **1,595.19 MiB** but are **not total device VRAM usage** (runtime allocations and other GPU processes are not captured by their sum). The log also showed a separate CPU-mapped model buffer; successful GPU layer offload does not mean every byte of the model resides in VRAM.
+
+A **separate** repeated inference benchmark produced `results/inference_benchmark.json`. Applying the repository's `scripts/check_vram_budget.py --reserve-mib 512` returned:
+
+| Field | Result |
+| --- | ---: |
+| `sampled_peak_mib` | **1749.0** |
+| `budget_mib` | **4096** |
+| `reserve_mib` | **512** |
+| `headroom_mib` | **2347.0** |
+| Headroom *after* 512 MiB reserve (calculated) | **1835.0** |
+| `passes_budget_with_reserve` | **true** |
+| `actual_4gb_gpu_verified` | **false** |
+
+These figures are not interchangeable with the earlier 1,820 MiB moderated-run measurement: **they came from different runs**. `nvidia-smi` periodically samples **whole-GPU** utilization and can miss transient allocation peaks; the RTX 3060 Laptop provides 6GB rather than 4GB physical VRAM. The observed usage supports a **promising budget-feasibility estimate**, **not proof of successful deployment under an enforced 4GB hardware cap**. A true 4GB GPU test, or a validated hard allocator limit with inference stress testing, remains future work. Neither an extra 512 MiB reserve nor a low sampled peak establishes a hard memory cap.
+
+Reproduction:
+
+```powershell
+.\scripts\benchmark_cuda_windows.ps1 -Repeat 3
+.\.venv\Scripts\python.exe scripts\check_vram_budget.py results\inference_benchmark.json --reserve-mib 512
+```
+
+The original `gpu_offload_log.txt` and generated `results/*.json` remain local (ignored by Git); this section records the user-reported summary, not an independently executed GPU test or a published raw trace.
 
 ## Remaining limitations
 

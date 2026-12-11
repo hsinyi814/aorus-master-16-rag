@@ -16,6 +16,33 @@
 
 See [the final CUDA report](docs/final_cuda_report.md) for methodology, restrictions and reproduction. The program **does not implement real-time safe token streaming**: it buffers before output review. Numeric claims unsupported by official evidence are rejected, not silently cited.
 
+## Additional 4 GiB VRAM budget validation (user-measured, December 11, 2026)
+
+A separate local inference benchmark and verbose llama.cpp model-load log provide **additional evidence**, distinct from the earlier 1,820 MiB moderated-run maximum reported above:
+
+| Check | Observed result | Interpretation |
+| --- | ---: | --- |
+| GPU layers offloaded | **29/29** | Loader: `load_tensors: offloaded 29/29 layers to GPU` |
+| CUDA model buffer | **1,050.43 MiB** | Model-load report |
+| CUDA KV cache | **224.00 MiB** | With `n_ctx=2048` |
+| CUDA compute buffer | **320.76 MiB** | Model-load report |
+| Sampled whole-device GPU peak (separate inference run) | **1,749 MiB** | RTX 3060 Laptop 6GB, periodic `nvidia-smi` sampling |
+| Target budget / safety reserve | **4,096 / 512 MiB** | 4 GiB accounting target |
+| Headroom / headroom after reserve | **2,347 / 1,835 MiB** | 4,096 - 1,749; minus 512 reserve |
+| `passes_budget_with_reserve` | **true** | Budget arithmetic passes |
+| `actual_4gb_gpu_verified` | **false** | No physical 4GB GPU was tested |
+
+The three CUDA buffers total **1,595.19 MiB**, but **do not represent total VRAM use**, because runtime and other allocations are excluded. The 1,749 MiB sampled peak and previously reported 1,820 MiB peak came from **different benchmark runs**. GPU monitoring is periodic and may miss transient peaks; measurements on a 6GB card cannot establish physical 4GB deployment. This is a favorable **4 GiB budget feasibility estimate**, not a hard-limit test.
+
+Reproduce the local inference and memory-budget checks:
+
+```powershell
+.\scripts\benchmark_cuda_windows.ps1 -Repeat 3
+.\.venv\Scripts\python.exe scripts\check_vram_budget.py results\inference_benchmark.json --reserve-mib 512
+```
+
+See [the final CUDA report](docs/final_cuda_report.md) for methods and limitations.
+
 ## Setup and demonstration
 
 On Windows, install `uv`, Python 3.12, a compatible NVIDIA driver and CUDA 12.4 runtime. From project root, with `models/Qwen3-1.7B-Q4_K_M.gguf` obtained separately:
