@@ -4,7 +4,7 @@ Environment: Linux, 2-core cloud CPU, Python 3.12, `uv sync --group dev --no-ins
 (no GPU and no model, so generation is covered by scripted fake generators).
 
 ```text
-uv run pytest -q                       185 passed
+uv run pytest -q                       186 passed
 bash scripts/run_linux.sh eval
   moderation_cases                     61/61   false reject 0/20
   moderation_regression_20261213       37/37   false reject 0/18

@@ -25,10 +25,17 @@ DOCUMENTED_SHA="d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5
 # Prebuilt CUDA wheels load libcudart/libcublas at import time. Colab ships them under
 # /usr/local/cuda*/lib64; otherwise use the pip NVIDIA runtime packages in .venv.
 cuda_libs() {
-  local dirs
-  dirs=$(ls -d /usr/local/cuda*/lib64 2>/dev/null | while read -r d; do [ -e "$d/libcudart.so.12" ] && echo "$d"; done)
-  [ -z "$dirs" ] && dirs=$(ls -d .venv/lib/python3.*/site-packages/nvidia/*/lib 2>/dev/null | xargs -r -n1 realpath)
-  [ -n "$dirs" ] && export LD_LIBRARY_PATH="$(echo "$dirs" | paste -sd:):${LD_LIBRARY_PATH:-}"
+  # Plain globs, no `ls`: under `set -euo pipefail` a failed `ls` on a machine without
+  # CUDA would abort the whole script before any command runs.
+  local d dirs=()
+  for d in /usr/local/cuda*/lib64; do [ -e "$d/libcudart.so.12" ] && dirs+=("$d"); done
+  if [ ${#dirs[@]} -eq 0 ]; then
+    for d in .venv/lib/python3.*/site-packages/nvidia/*/lib; do [ -d "$d" ] && dirs+=("$(cd "$d" && pwd)"); done
+  fi
+  if [ ${#dirs[@]} -gt 0 ]; then
+    local joined; joined=$(IFS=:; echo "${dirs[*]}")
+    export LD_LIBRARY_PATH="${joined}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+  fi
   return 0
 }
 cuda_libs
@@ -51,7 +58,7 @@ case "${1:-help}" in
       # (A plain `uv sync` afterwards would reinstall the CPU wheel: use `uv run --no-sync`.)
       uv sync --group dev --no-install-package llama-cpp-python
       PY=.venv/bin/python
-      if ! ls /usr/local/cuda*/lib64/libcudart.so.12 >/dev/null 2>&1; then
+      if ! compgen -G "/usr/local/cuda*/lib64/libcudart.so.12" >/dev/null; then
         uv pip install --python "$PY" nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 && cuda_libs
       fi
       # 1) Prebuilt CUDA 12.4 wheel: seconds instead of a 15-25 min compile.

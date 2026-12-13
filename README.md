@@ -12,7 +12,7 @@ Linux / Colab / WSL (Colab: open `notebooks/colab_reproduce.ipynb`, select a T4 
 
 ```bash
 bash scripts/run_linux.sh setup cuda     # or: setup cpu
-bash scripts/run_linux.sh test           # 185 unit tests, no model needed
+bash scripts/run_linux.sh test           # 186 unit tests, no model needed
 bash scripts/run_linux.sh eval           # moderation evaluation on all case sets, no model needed
 bash scripts/run_linux.sh model          # downloads Qwen3-1.7B-Q4_K_M.gguf and prints its SHA256
 bash scripts/run_linux.sh ask "AM6H 的螢幕有哪些特色？"
