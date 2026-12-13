@@ -72,9 +72,30 @@ downloads) as `data/official_am6h_features.html`:
 | Option | Why / why not |
 | --- | --- |
 | **Qwen3-1.7B Q4_K_M (chosen)** | About 1.1 GB of weights. Good zh-TW/en instruction following, and a non-thinking mode that keeps answers short. All 29 layers fit on the GPU with a large margin. |
-| Qwen3-4B Q4_K_M | Better reasoning, roughly twice the weights and KV cache. It would fit a 4 GiB budget with less headroom. Not yet benchmarked here: worth comparing if answer quality matters more than headroom. |
+| Qwen3-4B Q4_K_M | Measured below: fits the budget with little headroom, about half the speed, no quality gain on our 27 cases. |
 | Q8_0 / F16 of 1.7B | Higher fidelity but a larger footprint and lower TPS. The answers are short and grounded in evidence, so Q4_K_M's quality loss matters less here. |
 | Separate classifier or embedding model | Rejected: it adds VRAM and latency. Moderation and retrieval run on the CPU with near-zero memory. |
+
+**Measured comparison** (RTX 3060 Laptop 6 GiB, AC power, same pipeline, prompt, data and questions,
+`n_ctx=2048`, all layers on GPU, 2026-12-13; raw files in `docs/evidence/*_4b_rtx3060_20261213.*`):
+
+| Measure | Qwen3-1.7B Q4_K_M | Qwen3-4B Q4_K_M |
+| --- | ---: | ---: |
+| Sampled whole-GPU peak | 1,751 MiB | 3,155 MiB |
+| Headroom vs 4,096 MiB after a 512 MiB reserve | 1,833 MiB | 429 MiB |
+| Process RSS peak | 1,721 MiB | 2,707 MiB |
+| Model load | 1.5 s | 17.3 s (cold disk cache) |
+| TTFT, generated questions (median) | 56 ms | 114 ms |
+| Visible TPS estimate | 140–147 tok/s | 53–78 tok/s |
+| Answer heuristic (27 dev cases) | 27/27 | 26/27 |
+| First visible text, clause-guarded stream (mean of 10) | 320 ms | 718 ms |
+| First visible text, fully buffered review (mean of 10) | 916 ms | 2,421 ms |
+
+The 4B failure was A15 "Does the laptop support Wi-Fi 7?": its answer contained a number not present in
+the evidence, so Output Moderation replaced it with the safe fallback. On this small, evidence-grounded
+task, the larger model gave no measurable quality gain, halved generation speed, and left only 429 MiB of
+the 4 GiB budget for the desktop, browser and longer contexts. The 27 development cases are not a
+benchmark of general model quality.
 
 Measured on an RTX 3060 Laptop **6 GiB** (2026-12-11, `n_ctx=2048`, 29/29 layers offloaded):
 
