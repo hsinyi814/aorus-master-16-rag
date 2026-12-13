@@ -1,0 +1,102 @@
+{
+  "source_url": "https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H",
+  "source_type": "feature_page",
+  "captured_on": "2026-12-13",
+  "precedence": "specification page wins; feature text is secondary marketing description",
+  "records": [
+    {
+      "variant": "ALL",
+      "field": "feature_overview",
+      "label": "產品總覽 (官方產品介紹頁)",
+      "value": "AORUS MASTER 16 主宰戰局，勝者為王 全新 AORUS MASTER 16 搭載最新 Intel Core™ Ultra HX 系列處理器並提供 AI PC 功能，同時配備 NVIDIA GeForce RTX™ 50 系列獨立顯示晶片，帶來全新境界的 AI 效能。有史以來最強大的 WINDFORCE Infinity EX 散熱科技提供高達 230 瓦解熱能力，主宰一切遊戲效能需求。GIGABYTE Intelligence 所打造的 AI 助理 GiMATE 讓系統效能與體驗更智慧地貼合您當前的需求。加上更長的電池續航力，以及 OLED 顯示器呈現的更多螢幕細節。AORUS MASTER 16 是您主宰戰局的關鍵利器。 Learn more about GiMATE GIGABYTE GiMATE: 你的智慧 AI 夥伴 Windows 11 Pro Windows 11 Home Intel Core™ Ultra 9 處理器 275HX NVIDIA GeForce RTX™ 50 系列筆記型電腦 GPU WINDFORCE Infinity EX 散熱系統: 230 瓦解熱能力 支援 NVIDIA Advanced Optimus: DDS 動態獨顯直連技術 專利超窄四邊框設計 個人劇院：杜比視界 與杜比全景聲 99Wh超大容量電池 支援最新 USB Type-C Thunderbolt™ 5 接口與 PD 3.0 充電 支援最新 Wi-Fi 7 無線技術 GIGABYTE HDR 視覺體驗 GIGABYTE 劇院體驗"
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_performance",
+      "label": "效能技術 (官方產品介紹頁)",
+      "value": "Performance GeForce RTX 50 系列筆記型電腦 顛覆遊戲規則 搭載 NVIDIA Blackwell 架構，GeForce RTX 50 系列筆記型電腦為遊戲玩家和創作者帶來了顛覆遊戲規則的能力。配備強大的 AI 算力，RTX 50 系列帶來全新體驗，並實現次世代繪圖精準度。透過 NVIDIA DLSS 4 來提升效能，以前所未有的速度生成圖像，並通過 NVIDIA Studio 釋放你的創造力。 全部整合在最薄且續航最長的 RTX 筆記型電腦中，並由 Max-Q 技術優化。 筆記型電腦 GPU 瞭解更多 GDDR7 圖形記憶體 極限顯示晶片功耗 NVIDIA Advanced Optimus DDS 科技 RTX AI: 驅動進階 AI 遊戲規則改變者​ GeForce RTX 50系列筆記型電 由NVIDIA Blackwell 和 AI提供支援​ 極快的速度。卓越的視覺效果。 DLSS 4 利用 Al 的強大功能大幅提高了性能並改善了頂級遊戲的畫質。​ 贏得遊戲的回應能力 帶有 Frame Warp 的 NVIDIA Reflex 2 可為您提供出色的回應速度，從而增強目標捕獲、反應時間和瞄準精度。​ 逼真的圖形 通過全光線追蹤和突破性的神經渲染技術，以前所未有的速度體驗電影級的視覺效果。​ NVIDIA DLSS 4 極致速度、卓越畫質、AI驅動 DLSS 是一套革命性的神經渲染技術，利用 AI 提升 FPS、降低延遲並改善圖像品質。最新的突破，DLSS 4，帶來了新的多畫格生成和增強的光線重建及超解析度，由 GeForce RTX™ 50 系列 GPU 和第五代 Tensor Cores 支援。GeForce RTX 上的 DLSS 是最佳的遊戲方式，並由雲端中的 NVIDIA AI 超級計算機不斷提升你的 PC 遊戲能力。 NVIDIA Blackwell Max-Q 優化功率與效能 Max-Q 從根本上為最大效率而設計，大幅提升效能和電池續航力。 NVIDIA Advanced Optimus DDS 動態獨顯直連技術 智能動態切換。 加長續航力。 支援 G-SYNC 抗撕裂遊戲體驗。 Performance Intel Core™ Ultra 200HX 系列處理器 AORUS MASTER 16 搭載最新 Intel Core™ Ultra 200HX 系列處理器，在移動情境下提供桌面級的遊戲效能以及額外的超頻空間。最新世代的神經處理單元 (NPU) 能以卓越的能源效率處理長時運行的 AI 工作需求。 最高搭載 Intel Core™ Ultra 9 Processor 275HX 最高配備 24 CPU 核心 最高可達 5.4 GHz Max Turbo 時脈 為 AI 效能而生的全新 NPU 超頻與效能最佳化科技 超能力全開 CPU 55W 230 瓦 極限解熱能力 GPU 雙通道 DDR5 記憶體 兩組 SO-DIMM 插槽 最高 64 GB 記憶體容量 超高擴充性與升級彈性，加上大容量儲存空間，以極致傳輸速度完美支援您的專業工作需求 支援 PCIe 5.0 SSD 一組 PCIe 5.0 M.2 插槽 一組 PCIe 4.0 M.2 插槽 最高可達 4 TB 儲存空間 提供最高可達 4TB 的超大儲存空間，讓您盡情儲存海量遊戲、創作項目、照片和影片，享受無與倫比的存取速度 *The margin is measured in comparison with traditional heat-pipe solution. All the performance test conducted by by GIGABYTE LAB may change due to differences in systems, specifications or testing environments, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_thermal",
+      "label": "散熱設計 (官方產品介紹頁)",
+      "value": "WINDFORCE Infinity EX 同級最強解熱力 解熱力決定你的勝率。AORUS MASTER 16 搭載最先進的 WINDFORCE Infinity EX 散熱科技，提供最高達 230 瓦的解熱能力，充分解放次世代晶片的完整效能並保持冰感友善操控區；同時還能在低負載下創造出 0dB 靜音體驗。 雙強力風扇設計 AORUS MASTER 16 採用雙強力風扇配置以及一系列獨特設計，以提升風流效率，並同時降低溫度和噪音。 冰霜扇 全新的風扇設計帶有 158 片非對稱式扇葉，加高的扇葉密度帶來風量的顯著提升。 側邊 Housing 全新結構設計幫助引導及修正風流，以減少紊流並提高散熱效率。 降噪壁設計 波浪造型的降噪壁設計有助於消散聲波並降低噪音。 全方位高效被動散熱設計 大面積覆蓋均熱板將 CPU、GPU 和 VRAM 的熱量高效導出至散熱出風口，確保高負載運行下保持穩定、可靠，持久耐用。 高覆率均熱板 提高 50% 覆蓋面積 1 0.1mm 超薄散熱鰭片 密度提高 58% 表面積提升 30% 3D VortX 風道設計 四個散熱出風口和位於鍵盤上方與底部的超大進風口，構成立體氣流通道，大幅提升散熱效率。 鍵盤進氣 底部D件進氣 四向出風散熱 Icy Touch 冰感操控區 專屬的氣流通道將冷空氣導入常用按鍵下方，形成舒適的操控區域。 WASD 冰感區 0dB 靜音體驗 GIGABYTE GiMATE 會動態因應系統需求，在低耗電情境下，營造出無噪音沈浸空間。 AI 散熱功能 *The margin is measured in comparison with traditional heat-pipe solution. All the performance test conducted by by GIGABYTE LAB may change due to differences in systems, specifications or testing environments, please refer to the actual situation."
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_display",
+      "label": "螢幕技術 (官方產品介紹頁)",
+      "value": "3mm 超窄四邊框 16 吋 16 吋 OLED OLED Display 高眼界，高手境界 真贏家一眼就能看出勝利方程式。因此 AORUS MASTER 16 配備高規格的 16 吋 OLED 螢幕，呈現出最完整的細節、栩栩如生的色彩、驚人的超高對比以及極速反應時間。240Hz 的高更新率讓您在遊戲對戰時保有視覺優勢，同時 100% DCI-P3 超廣色域讓您從事高品質創作時確保高色準。只有一款榮獲數項認證的高視界螢幕，配得上高手境界玩家，贏下一場場勝利。 16:10 長寬比 2560 x 1600 WQXGA 解析度 240 Hz 更新率 1,000,000:1 對比度 500 尼特 峰值亮度 100% DCI-P3 超廣色域 NVIDIA G-SYNC 顯示技術 AORUS MASTER 16 呈現出無撕裂、無卡頓、無輸入延遲的驚人體驗，並通過嚴格的測試以確保一致的顯示品質和極致效能。最適合遊戲愛好者與專業級電競選手用來體驗流暢、高品質且高張力的遊戲內容。 VESA DisplayHDR True Black 500 認證 DisplayHDR 規格確保 HDR 內容生動逼真，並具有準確的色彩和對比度再現。透過 DisplayHDR True Black 500，AORUS MASTER 16 為家庭劇院和遊戲愛好者在柔和的燈光環境下帶來令人驚嘆的視覺體驗。 VESA ClearMR 10000 VESA ClearMR 10000 認證確保數位顯示器具有頂級的動態清晰度，實現 100:1 的清晰像素與模糊像素比例。 它取代了過往的指標（如 MPRT），提供評估動態模糊的可靠標準，非常適合高效能遊戲和快節奏內容。 Pantone Validated 彩通認證 AORUS MASTER 16 將色彩校正能力整合到其顯示技術中，在重現 Pantone 色彩上也展現出優異的傳真度。每片螢幕都在出廠前預先校準，以協助設計師在工作流程的每個階段，做出至關重要的色彩決策。 德國萊因 TÜV 低藍光 AORUS MASTER 16 採用低藍光科技來降低來自螢幕的有害藍光比率，有助於減少眼睛疲勞，同時也不影響進行遊戲或從事創作的視覺效果。"
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_design",
+      "label": "外觀設計 (官方產品介紹頁)",
+      "value": "幽暗中的波光 浪潮黑 AORUS 標語 (NIL) 為加入鷹神驕傲：Team Up. Fight On. RGB Logo 燈效 閃耀出可自定義的 RGB 燈效 AORUS 投射燈 個性化 Logo 投影展現出電競狂熱 NIL 奈米雷射技術 晶圓級工藝散發出多層次微光"
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_sound",
+      "label": "音效設計 (官方產品介紹頁)",
+      "value": "Personal Cinema 聲．視．不凡 AORUS MASTER 16 就是有聲有色。內建 4 組喇叭配置及雙振式設計，讓音場更有沈浸感且音質更純淨。透過杜比視界與杜比全景聲的加持，觀賞影片串流將是前所未有的視聽饗宴。 4組 喇叭配置 雙振式設計 有效減少共振 杜比視界 體驗最真實、最栩栩如生的視覺效果，亮度、對比度、色彩和深度都超越傳統 HDR 內容，讓您仿佛置身其中。 Smart AMP 智能擴大系統 配備強大 DSP 晶片的雙通道Smart AMP智能擴大系統，能釋放揚聲器潛能，帶來令人驚豔且清晰的音效體驗。 1.58 倍 音量增強 1.58 倍 低音加重 1.67 倍 動態範圍提升 杜比全景聲 虛擬 5.1.2 聲道環繞聲增強空間沉浸感，讓您在遊戲中獲得更敏銳的感知，憑藉超逼真音效占得先機。"
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_productivity",
+      "label": "續航與連線 (官方產品介紹頁)",
+      "value": "Productivity 全方位連接您的生產力 AORUS MASTER 16 支援多種獨特功能：從更友善的輸入裝置，到最先進的無線傳輸，在在都是為了實現全方位專業需求並提高生產力而設計。 長效續航力 99Wh 電池容量 30 分鐘內 充電至 50% 支援快充 PD 3.0 視訊鏡頭 FHD 1080P 鏡頭 Windows Hello 臉部辨識 IR 鏡頭 Wi-Fi 7 46 Gbps 傳輸速度 4.8倍 速度提升 5倍 網絡容量提升 100倍 延遲降低 相較於 Wi-Fi 6 性能表現"
+    },
+    {
+      "variant": "ALL",
+      "field": "feature_gimate",
+      "label": "GiMATE AI 助理 (官方產品介紹頁)",
+      "value": "GiMATE，您的智慧型 AI 夥伴 為您介紹 GiMATE，智慧型 AI 伙伴，它將改變您與科技互動的方式。 進一步了解 Previous 整合大語言模型（LLM） 先進的大語言模型（LLM），可了解並預測您的需求，同時保護使用者資料的隱私。 進一步了解 >> G-Cell 技術 這個獨特的 AI 技術，可根據使用者的體驗無縫量身打造最佳化硬體配置。 進一步了解 >> GiMATE Creator 透過簡單易用的全新使用者介面以及可從Hugging Face網站匯入最新圖片生成模型等特殊設計，讓使用者輕鬆生成精美的AI圖像 進一步了解 >> Next"
+    }
+  ],
+  "audit": {
+    "removed_sentences": [
+      {
+        "section": "s-performance",
+        "reason": "sku_specific_quantity 5090GPU-model",
+        "text": "GeForce RTX 5090"
+      },
+      {
+        "section": "s-performance",
+        "reason": "unsupported_by_spec 1824TOPS",
+        "text": "1824 AI TOPS"
+      },
+      {
+        "section": "s-performance",
+        "reason": "sku_specific_quantity 24GB",
+        "text": "24GB"
+      },
+      {
+        "section": "s-performance",
+        "reason": "sku_specific_quantity 175W",
+        "text": "175 瓦"
+      },
+      {
+        "section": "s-performance",
+        "reason": "sku_specific_quantity 175W",
+        "text": "175W"
+      }
+    ],
+    "excluded_sections": [
+      {
+        "section": "sticky-dots",
+        "reason": "page navigation, no product content",
+        "chars": 89
+      },
+      {
+        "section": "s-io",
+        "reason": "icon-only port labels; ports are answered from the specification page",
+        "chars": 186
+      },
+      {
+        "section": "section-xboxgamepass",
+        "reason": "time- and region-limited third-party bundle promotion, not a product feature",
+        "chars": 446
+      }
+    ]
+  }
+}

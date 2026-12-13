@@ -17,6 +17,9 @@ Do not infer the capacity of an individual SSD slot from an overall maximum stor
 Never append a copy of any evidence source line or full specification record after the answer.
 If evidence lacks the requested fact, clearly say the official source does not specify it.
 Include [SPEC-xxx] citations for supported facts. Be brief.
+Sources marked "Official feature page" describe design and technology; present them as what the official
+product page describes (e.g. 「官方介紹頁表示…」), never as measured results. If a specification source and a
+feature page source differ, use the specification source.
 Use non-thinking mode and present only the final answer. For display overview questions:
 - Keep technical certification names exactly as written in the evidence.
 - Preserve the source spelling "DCIP-3" when citing the current
@@ -35,7 +38,8 @@ def render_context(hits: list[Hit]) -> str:
     rows = []
     for h in hits:
         applicability = "all AM6H configurations" if h.doc.variant == "ALL" else f"{h.doc.variant} configuration only"
-        rows.append(f"Source [{h.doc.eid}] | Applies to: {applicability} | Specification: {h.doc.label} | Value: {h.doc.value}")
+        kind = "Official feature page (marketing description)" if h.doc.field.startswith("feature_") else "Specification"
+        rows.append(f"Source [{h.doc.eid}] | Applies to: {applicability} | {kind}: {h.doc.label} | Value: {h.doc.value}")
     return "\n".join(rows)
 
 

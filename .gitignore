@@ -35,6 +35,8 @@ Thumbs.db
 
 # Browser-saved official HTML / captured source; keep locally for audit
 /data/official_am6h.html
+# Browser-saved official feature page (copyrighted page source; only the reviewed snapshot is committed)
+/data/official_am6h_features.html
 /data/official_am6h_files/
 
 # Local models

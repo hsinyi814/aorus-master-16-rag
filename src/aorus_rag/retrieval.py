@@ -17,7 +17,7 @@ from .chunking import Chunk, chunk_records
 
 FIELD_HINTS = {
  "cpu": ["cpu", "processor", "處理器", "中央處理器", "核心"],
- "gpu": ["gpu", "graphics", "顯卡", "顯示晶片", "顯示卡", "rtx"],
+ "gpu": ["gpu", "graphics", "顯卡", "顯示晶片", "顯示卡", "rtx", "vram", "顯示記憶體", "顯存", "gddr7", "video memory"],
  "display": ["螢幕", "screen", "display", "解析度", "resolution", "刷新率", "hz", "oled"],
  "memory": ["ram", "memory", "記憶體", "ddr5", "so-dimm"],
  "storage": ["ssd", "storage", "儲存", "硬碟", "m.2", "pcie"],
@@ -34,7 +34,23 @@ FIELD_HINTS = {
  "audio": ["音效", "喇叭", "揚聲器", "speaker", "audio", "dolby atmos", "杜比全景聲", "麥克風", "microphone"],
  "security": ["安全", "security", "tpm", "ptt", "fingerprint", "指紋"],
  "color": ["顏色", "color", "colour", "配色"],
+ # Feature-page (secondary) topics the specification table does not cover.
+ "feature_thermal": ["散熱", "風扇", "解熱", "cooling", "thermal", "fan", "fans", "fan noise", "均熱板", "vapor chamber",
+                     "windforce", "0db", "靜音", "噪音", "noise", "冰感", "icy touch", "溫度", "風道"],
+ "feature_gimate": ["gimate", "ai 助理", "ai 夥伴", "ai 伙伴", "ai assistant", "大語言模型", "g-cell", "ai 散熱"],
+ "feature_performance": ["dlss", "reflex", "max-q", "advanced optimus", "dds", "獨顯直連", "npu", "blackwell",
+                         "光線追蹤", "ray tracing", "超頻", "overclock", "tensor"],
+ "feature_sound": ["雙振", "喇叭配置", "音場", "sound design", "speaker design"],
+ "feature_design": ["外觀", "設計風格", "logo", "投射燈", "nil", "浪潮黑", "design", "look like", "looks like"],
+ "feature_productivity": ["快充", "充電多快", "充電速度", "fast charg", "charging speed", "多久充", "46 gbps",
+                          "wi-fi 7 速度", "臉部辨識", "face recognition", "ir 鏡頭", "ir camera"],
 }
+
+# When a specification field is routed, its feature-page companion is retrieved too
+# (spec first by score). Display is deliberately excluded: the spec record is complete
+# and the feature page spells some certifications differently ("DCI-P3" vs "DCIP-3").
+FEATURE_COMPANIONS = {"audio": "feature_sound", "battery": "feature_productivity",
+                      "camera": "feature_productivity", "wireless": "feature_productivity"}
 
 
 def normal(text: str) -> str:
@@ -53,11 +69,19 @@ def active_variant(query: str) -> str | None:
     return next(iter(vals)).upper() if len(vals) == 1 else None
 
 
+def alias_in(alias: str, q: str) -> bool:
+    """Substring match, except short ASCII words must not touch other letters:
+    "npu" must not fire inside "input", "fan" not inside "fantastic"; "99wh" still matches "wh"."""
+    if alias.isascii() and alias.isalpha() and len(alias) <= 4:
+        return re.search(rf"(?<![a-z]){re.escape(alias)}(?![a-z])", q) is not None
+    return alias in q
+
+
 def route_fields(query: str) -> list[str]:
     q = normal(query)
     hits = []
     for field, aliases in FIELD_HINTS.items():
-        if any(alias in q for alias in aliases):
+        if any(alias_in(alias, q) for alias in aliases):
             hits.append(field)
     if "ports_left" in hits or "ports_right" in hits:
         if "ports_left" in hits and "ports_right" not in hits:
@@ -65,6 +89,9 @@ def route_fields(query: str) -> list[str]:
         if "ports_right" in hits and "ports_left" not in hits:
             return ["ports_right"]
         hits = [x for x in hits if not x.startswith("ports_")] + ["ports_left", "ports_right"]
+    # GPU memory (VRAM) is *not* system RAM.
+    if "gpu" in hits and "memory" in hits and re.search(r"vram|顯示記憶體|顯存|gddr|video memory", q):
+        hits.remove("memory")
     # Explicit adapter mass is *not* laptop mass.
     if "adapter" in hits and "weight" in hits:
         hits.remove("weight")
@@ -140,6 +167,7 @@ class Retriever:
     def search(self, query: str, top_k: int = 4) -> list[Hit]:
         variant = active_variant(query)
         fields = set(route_fields(query))
+        fields |= {FEATURE_COMPANIONS[f] for f in list(fields) if f in FEATURE_COMPANIONS}
         candidates = []
         sims, cids = self.record_scores(query)
         for i, doc in enumerate(self.docs):
@@ -148,6 +176,8 @@ class Retriever:
             score = float(sims[i])
             if doc.field in fields:
                 score += 1.0  # field routing overrides fuzzy vector near-matches
+                if not doc.field.startswith("feature_"):
+                    score += 0.05  # specification outranks feature-page marketing text
             if variant and doc.variant == variant:
                 score += 0.12
             candidates.append(Hit(doc, score, cids[i]))

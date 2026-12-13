@@ -37,7 +37,14 @@ case "${1:-help}" in
       # Install everything except llama-cpp-python, then build it once with CUDA.
       # (A plain `uv sync` afterwards would reinstall the CPU wheel: use `uv run --no-sync`.)
       uv sync --group dev --no-install-package llama-cpp-python
-      CMAKE_ARGS="-DGGML_CUDA=on" uv pip install --no-cache --reinstall "llama-cpp-python==${LLAMA_VERSION}"
+      # Build kernels only for the GPU that is present (T4 -> 75); building every CUDA
+      # architecture can take 30-60 min on Colab. -v prints compiler progress.
+      ARCH="${CUDA_ARCH:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -1 | tr -d '. ')}"
+      ARCH="${ARCH:-75}"
+      echo "Building llama-cpp-python ${LLAMA_VERSION} with CUDA for sm_${ARCH} (about 5-10 min on Colab)..."
+      CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=${ARCH}" CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)" \
+        uv pip install --no-cache --reinstall -v "llama-cpp-python==${LLAMA_VERSION}" 2>&1 \
+        | grep --line-buffered -v "^DEBUG" | grep --line-buffered -E "Building CUDA object|Linking|Successfully|error:" || true
     else
       uv sync --group dev
     fi

@@ -53,3 +53,10 @@ def test_new_official_fields_are_retrievable():
                      ("喇叭音效如何", "audio"), ("Does it support TPM?", "security"),
                      ("How heavy is it?", "weight")]:
         assert r.search(q)[0].doc.field == field, q
+
+
+def test_vram_question_routes_to_gpu_not_system_ram():
+    r = Retriever(DOCS)
+    hit = r.search("BXH 的顯示記憶體多大？")[0]
+    assert hit.doc.field == "gpu" and hit.doc.variant == "BXH"
+    assert r.search("記憶體最大可以裝多少？")[0].doc.field == "memory"

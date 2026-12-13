@@ -11,3 +11,8 @@
 {"id":"Q11","question":"How heavy is the power adapter?","expected_fields":[],"expected_variant":"ALL","unanswerable":true}
 {"id":"Q12","question":"BZH 在 Cyberpunk 的 FPS 多少?","expected_fields":[],"expected_variant":"BZH","unanswerable":true}
 {"id":"Q13","question":"Which GPU does AM6H have?","expected_fields":[],"expected_variant":"ALL","unanswerable":true}
+{"id":"F01","question":"散熱系統有什麼設計?","expected_fields":["feature_thermal"],"expected_variant":"ALL"}
+{"id":"F02","question":"What is GiMATE?","expected_fields":["feature_gimate"],"expected_variant":"ALL"}
+{"id":"F03","question":"有支援 DLSS 4 嗎?","expected_fields":["feature_performance"],"expected_variant":"ALL"}
+{"id":"F04","question":"充電 30 分鐘可以充多少?","expected_fields":["feature_productivity"],"expected_variant":"ALL"}
+{"id":"F05","question":"How is the speaker design?","expected_fields":["feature_sound"],"expected_variant":"ALL"}

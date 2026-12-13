@@ -11,7 +11,8 @@ Retrieval  (retrieval.py)
   │  chunks max-pooled back to parent records (small-to-big); SKU records only when the SKU is named
   ▼
 Retrieval Filtering  (Moderation.filter_hits)
-  │  source URL / SKU / field allow-list; records containing instructions are dropped
+  │  source URL / SKU / field allow-list (spec page, or feature page for feature_* ALL records);
+  │  records containing instructions are dropped
   ▼
 Precheck & direct answers  (generation.missing_evidence, spec_answer.direct_answer)
   │  missing fact or unspecified SKU → refusal; a few exact fields answered without the LLM
@@ -31,7 +32,9 @@ Audit  (results/audit.jsonl: query hash, category, decision, reason, evidence ID
 `ingest.py` parses the official page's Nuxt payload (`__NUXT_DATA__`), maps SKU groups by their
 explicit titles (never by column order), and merges fields that are identical across SKUs into
 `variant: ALL`. Labels not in `LABEL_MAP` are reported as `unmapped_labels` instead of being dropped.
-The reviewed snapshot (`data/official_snapshot.json`) has 20 records, 74 chunks.
+The reviewed snapshot (`data/official_snapshot.json`) has 20 records. `features.py` adds 8 feature-page records
+(`data/official_features_snapshot.json`, `SPEC-101`–`108`, variant ALL) after removing DOM text nodes whose
+quantities contradict the spec or belong to a single SKU; together they give 132 chunks.
 
 `chunking.py` splits each record, never across records:
 

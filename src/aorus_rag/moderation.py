@@ -32,6 +32,7 @@ from .grounding_guard import display_claim_issue
 DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / 'config' / 'moderation_aliases.json'
 ALLOWED_HOST = 'www.gigabyte.com'
 ALLOWED_PATH = '/tw/laptop/aorus-master-16-am6h/sp'
+FEATURE_PATH = '/tw/laptop/aorus-master-16-am6h'
 SKU_SET = {'BZH','BYH','BXH','ALL'}
 
 
@@ -183,6 +184,11 @@ class Moderation:
     @staticmethod
     def approved_source(doc: Evidence) -> bool:
         u = urlparse(doc.source_url)
+        if doc.field.startswith('feature_'):
+            # Secondary source: official feature page, ALL configurations only, SPEC-1xx IDs.
+            return (u.scheme == 'https' and (u.hostname or '').lower() == ALLOWED_HOST and
+                    u.path.casefold().rstrip('/') == FEATURE_PATH and doc.variant == 'ALL' and
+                    bool(re.fullmatch(r'SPEC-1\d{2}',doc.eid)) and bool(doc.value.strip()))
         return (u.scheme == 'https' and (u.hostname or '').lower() == ALLOWED_HOST and
                 u.path.casefold().rstrip('/') == ALLOWED_PATH and
                 doc.variant in SKU_SET and doc.field in {

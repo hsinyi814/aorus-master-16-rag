@@ -12,7 +12,7 @@ Linux / Colab / WSL (Colab: open `notebooks/colab_reproduce.ipynb`, select a T4 
 
 ```bash
 bash scripts/run_linux.sh setup cuda     # or: setup cpu
-bash scripts/run_linux.sh test           # 162 unit tests, no model needed
+bash scripts/run_linux.sh test           # 182 unit tests, no model needed
 bash scripts/run_linux.sh eval           # moderation evaluation on all case sets, no model needed
 bash scripts/run_linux.sh model          # downloads Qwen3-1.7B-Q4_K_M.gguf and prints its SHA256
 bash scripts/run_linux.sh ask "AM6H 的螢幕有哪些特色？"
@@ -33,8 +33,8 @@ See [docs/architecture.md](docs/architecture.md) for the full pipeline diagram.
 
 | Stage | Implementation |
 | --- | --- |
-| Ingestion | `ingest.py`: parses the official page's Nuxt JSON and maps BZH/BYH/BXH by explicit titles, never by column order. Unknown labels are reported. The reviewed snapshot has 20 records. |
-| Chunking | `chunking.py`: footnote split, list-item split and an overlapping window fallback, all within one record. Each chunk carries a label header (74 chunks). |
+| Ingestion | Specification page: `ingest.py` parses the Nuxt JSON and maps BZH/BYH/BXH by explicit titles, never by column order; unknown labels are reported (20 records, `SPEC-001`–`020`). Feature page: `features.py` reads a browser-saved copy and keeps 8 topic records (`SPEC-101`–`108`) as a **secondary** source (see below). |
+| Chunking | `chunking.py`: footnote split, list-item split and an overlapping window fallback, all within one record. Each chunk carries a label header (132 chunks across both sources). |
 | Index & retrieval | `retrieval.py`: hashed char-ngram TF-IDF cosine index plus zh/en field routing. Chunk scores are max-pooled to parent records, so the LLM sees whole records. SKU-specific records are used only when that SKU is named. |
 | Generation | `generation.py`: Qwen3-1.7B Q4_K_M via llama-cpp-python, non-thinking mode, evidence-only prompt with `[SPEC-xxx]` citations. |
 | Moderation | `moderation.py` + `config/moderation_aliases.json`: regex intent patterns, entity roles (brand as subject vs peripheral), detection of unlisted products in comparisons, and trigram prototypes. The hardware vocabulary is shared with retrieval. |
@@ -42,6 +42,30 @@ See [docs/architecture.md](docs/architecture.md) for the full pipeline diagram.
 | Audit | `results/audit.jsonl`: query hash (not text), category, decision, reason, evidence IDs and stage latencies. |
 
 Policy: [moderation_policy.md](moderation_policy.md).
+
+### Official feature page (secondary source)
+
+The feature page (`/tw/Laptop/AORUS-MASTER-16-AM6H`) answers topics the spec table lacks: cooling design,
+GiMATE, DLSS/Reflex, fast charging, speaker design and exterior. It is marketing copy, so `features.py`
+checks every DOM text node before it is used:
+
+| Rule | Example on the real page | Result |
+| --- | --- | --- |
+| Spec precedence: GB/TB/Hz/GHz/Wh/nits/inch/TOPS values must exist in an all-SKU spec record | 「1824 AI TOPS」 has no spec counterpart | removed |
+| SKU isolation: values or GPU names that exist only in one SKU's spec record | 「最高可達 24GB」「175 瓦」「GeForce RTX 5090」 belong to BZH only | removed, with the orphaned 「最高可達」 |
+| Out-of-scope sections | navigation, icon-only port labels, Xbox Game Pass bundle (time/region limited) | excluded |
+| Consistent values | 「最高 64 GB 記憶體容量」「99Wh」「240 Hz」 | kept |
+
+Every removal is written to the snapshot's `audit` block. At run time, feature records are accepted only
+from that exact URL, only as `variant: ALL`, and pass the same injection filter as spec records. When a
+spec field is routed (battery, audio, camera, wireless), its feature companion is added with a lower score.
+The prompt labels these sources "Official feature page (marketing description)" and says the spec wins on
+any difference. (A Japanese edition of the same page claims "最大128GB" expansion versus the spec's
+"Up to 64GB"; a test fixture plants exactly that contradiction and checks it is removed.)
+
+Rebuild after saving the page in a browser (`Ctrl+S`, "web page, HTML only", the site blocks scripted
+downloads) as `data/official_am6h_features.html`:
+`uv run python -m aorus_rag.features`, then review the printed audit before committing the snapshot.
 
 ## Model choice and the 4 GiB target
 
@@ -120,7 +144,7 @@ plus its checks. Total time varies with answer length (197–301 characters).
   missing from the alias list in non-comparative Chinese questions, can still get through.
 - A clause that is already shown cannot be retracted. The output check is lexical, so passing it does
   not prove the sentence is semantically correct.
-- Data comes from one reviewed snapshot of the Taiwan spec page. The marketing feature page is not ingested.
+- Data comes from reviewed snapshots of the Taiwan spec page and feature page. Feature-page text is marketing copy; it is filtered against the spec page but not independently verified.
 
 ## Repository layout
 
