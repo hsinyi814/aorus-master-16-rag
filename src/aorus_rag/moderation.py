@@ -27,7 +27,7 @@ import numpy as np
 from .retrieval import Hit, normal, FIELD_HINTS
 from .data import Evidence
 from .citation_repair import unsupported_numeric_facts
-from .grounding_guard import display_claim_issue
+from .term_guard import term_integrity_issue
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[2] / 'config' / 'moderation_aliases.json'
 ALLOWED_HOST = 'www.gigabyte.com'
@@ -237,7 +237,7 @@ class Moderation:
             return finish('REFUSE','output_policy','numeric_claim_not_in_evidence')
         if hits and not cited and any(ch.isdigit() for ch in response):
             return finish('REFUSE','output_policy','numeric_answer_without_citation')
-        issue = display_claim_issue(response, hits)
+        issue = term_integrity_issue(response, hits)
         if issue:
             return finish('REFUSE','output_policy',issue)
         return finish('ALLOW','normal','output_checks_passed')

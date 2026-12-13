@@ -22,7 +22,7 @@ Generation Guard  (generation.py)
   ▼
 Output Moderation, per clause  (pipeline.ModeratedRAG.stream)
   │  each clause: internal-data leak, injection text, competitor names, citations ⊆ retrieved,
-  │  numbers ⊆ evidence numbers, display-term guard → release; else stop + safe notice
+  │  numbers ⊆ evidence numbers, standard names not truncated → release; else stop + safe notice
   ▼
 Audit  (results/audit.jsonl: query hash, category, decision, reason, evidence IDs, stage latencies)
 ```
