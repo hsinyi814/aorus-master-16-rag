@@ -63,3 +63,6 @@ results/
 
 # Evaluation datasets are source files, not generated output
 !data/*.jsonl
+
+# Local llama.cpp offload log
+gpu_offload_log.txt
