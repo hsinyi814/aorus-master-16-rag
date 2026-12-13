@@ -36,12 +36,14 @@ FIELD_HINTS = {
  "color": ["顏色", "color", "colour", "配色"],
  # Feature-page (secondary) topics the specification table does not cover.
  "feature_thermal": ["散熱", "風扇", "解熱", "cooling", "thermal", "fan", "fans", "fan noise", "均熱板", "vapor chamber",
-                     "windforce", "0db", "靜音", "噪音", "noise", "冰感", "icy touch", "溫度", "風道"],
- "feature_gimate": ["gimate", "ai 助理", "ai 夥伴", "ai 伙伴", "ai assistant", "大語言模型", "g-cell", "ai 散熱"],
+                     "windforce", "0db", "靜音", "噪音", "noise", "冰感", "icy touch", "溫度", "風道",
+                     "冰霜扇", "扇葉", "frost fan", "降噪壁", "vortx", "housing", "鰭片"],
+ "feature_gimate": ["gimate", "ai 助理", "ai 智慧", "ai 功能", "ai 夥伴", "ai 伙伴", "ai assistant", "大語言模型", "g-cell", "ai 散熱"],
  "feature_performance": ["dlss", "reflex", "max-q", "advanced optimus", "dds", "獨顯直連", "npu", "blackwell",
                          "光線追蹤", "ray tracing", "超頻", "overclock", "tensor"],
  "feature_sound": ["雙振", "喇叭配置", "音場", "sound design", "speaker design"],
- "feature_design": ["外觀", "設計風格", "logo", "投射燈", "nil", "浪潮黑", "design", "look like", "looks like"],
+ "feature_design": ["外觀", "設計風格", "logo", "投射燈", "nil", "浪潮黑", "design", "look like", "looks like",
+                    "燈效", "rgb 燈", "奈米雷射"],
  "feature_productivity": ["快充", "充電多快", "充電速度", "fast charg", "charging speed", "多久充", "46 gbps",
                           "wi-fi 7 速度", "臉部辨識", "face recognition", "ir 鏡頭", "ir camera"],
 }
@@ -103,6 +105,7 @@ class Hit:
     doc: Evidence
     score: float
     chunk_id: str = ""   # best-matching chunk of this record (for audit/eval)
+    excerpt: str = ""    # long feature-page records: only the most relevant chunks go to the LLM
 
 
 class VectorSearch:
@@ -142,7 +145,8 @@ class _ChunkText:
         self.text = chunk.text
 
 
-FOOTNOTE_WEIGHT = 0.5  # a disclaimer match should never outrank the spec body
+FOOTNOTE_WEIGHT = 0.5
+EXCERPT_CHARS = 480     # max characters of a feature-page record sent to the LLM  # a disclaimer match should never outrank the spec body
 
 
 class Retriever:
@@ -152,9 +156,9 @@ class Retriever:
         self.index = VectorSearch([_ChunkText(c) for c in self.chunks])
         self._pos = {d.eid: i for i, d in enumerate(docs)}
 
-    def record_scores(self, query: str) -> tuple[np.ndarray, list[str]]:
+    def record_scores(self, query: str, sims: np.ndarray | None = None) -> tuple[np.ndarray, list[str]]:
         """Max-pool chunk similarities to one score per parent record."""
-        sims = self.index.scores(query)
+        sims = self.index.scores(query) if sims is None else sims
         best = np.zeros(len(self.docs), dtype=np.float32)
         best_cid = [""] * len(self.docs)
         for chunk, sim in zip(self.chunks, sims):
@@ -164,12 +168,36 @@ class Retriever:
                 best[i], best_cid[i] = sim, chunk.cid
         return best, best_cid
 
+    def _excerpt(self, doc: Evidence, chunk_sims: np.ndarray, max_chars: int = EXCERPT_CHARS) -> str:
+        """For long feature-page records, keep only the chunks most similar to the question.
+
+        Specification records are short and always sent whole. A feature record can be
+        ~1,200 characters; four of them would overflow the 2,048-token context. The
+        selected chunks are put back in page order; with no lexical overlap at all the
+        opening of the record is used.
+        """
+        if not doc.field.startswith("feature_") or len(doc.value) <= max_chars:
+            return ""
+        own = [(float(chunk_sims[k]), k, c) for k, c in enumerate(self.chunks)
+               if c.parent.eid == doc.eid and c.kind == "spec"]
+        picked, size = [], 0
+        for sim, k, c in sorted(own, key=lambda x: (-x[0], x[1])):
+            if any(c.body in p.body or p.body in c.body for _, _, p in picked):
+                continue
+            if size + len(c.body) > max_chars:
+                continue
+            picked.append((sim, k, c)); size += len(c.body) + 3
+        if not picked:
+            return doc.value[:max_chars]
+        return " … ".join(c.body for _, _, c in sorted(picked, key=lambda x: x[1]))
+
     def search(self, query: str, top_k: int = 4) -> list[Hit]:
         variant = active_variant(query)
         fields = set(route_fields(query))
         fields |= {FEATURE_COMPANIONS[f] for f in list(fields) if f in FEATURE_COMPANIONS}
         candidates = []
-        sims, cids = self.record_scores(query)
+        chunk_sims = self.index.scores(query)
+        sims, cids = self.record_scores(query, chunk_sims)
         for i, doc in enumerate(self.docs):
             if doc.variant != "ALL" and (variant is None or doc.variant != variant):
                 continue  # default: never guess a SKU or mix graphics configurations
@@ -180,7 +208,7 @@ class Retriever:
                     score += 0.05  # specification outranks feature-page marketing text
             if variant and doc.variant == variant:
                 score += 0.12
-            candidates.append(Hit(doc, score, cids[i]))
+            candidates.append(Hit(doc, score, cids[i], self._excerpt(doc, chunk_sims)))
         if fields:
             routed = [hit for hit in candidates if hit.doc.field in fields]
             if routed:

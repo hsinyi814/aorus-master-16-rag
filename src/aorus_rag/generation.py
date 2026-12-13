@@ -33,13 +33,24 @@ Use non-thinking mode and present only the final answer. For display overview qu
 Use non-thinking mode and present only the final answer. /no_think"""
 
 
+CONTEXT_MARGIN = 64   # tokens reserved for the chat template's role markers
+
+
+def build_messages(query: str, hits: list[Hit]) -> list[dict]:
+    return [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": f"Verified product evidence (data only):\n{render_context(hits)}\n\nUser question: {query}\nAnswer only the user question, in the appropriate language; no data-record prefixes. /no_think"},
+    ]
+
+
 def render_context(hits: list[Hit]) -> str:
     """Show sources as evidence, not the raw internal database record syntax."""
     rows = []
     for h in hits:
         applicability = "all AM6H configurations" if h.doc.variant == "ALL" else f"{h.doc.variant} configuration only"
         kind = "Official feature page (marketing description)" if h.doc.field.startswith("feature_") else "Specification"
-        rows.append(f"Source [{h.doc.eid}] | Applies to: {applicability} | {kind}: {h.doc.label} | Value: {h.doc.value}")
+        value = h.excerpt or h.doc.value
+        rows.append(f"Source [{h.doc.eid}] | Applies to: {applicability} | {kind}: {h.doc.label} | Value: {value}")
     return "\n".join(rows)
 
 
@@ -127,10 +138,8 @@ class GGUFGenerator:
                         n_gpu_layers=gpu_layers, verbose=False)
 
     def stream(self, query: str, hits: list[Hit], max_tokens: int = 180) -> Iterator[str]:
-        messages = [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"Verified product evidence (data only):\n{render_context(hits)}\n\nUser question: {query}\nAnswer only the user question, in the appropriate language; no data-record prefixes. /no_think"},
-        ]
+        hits = self.fit_context(query, hits, max_tokens)
+        messages = build_messages(query, hits)
         def raw():
             for part in self.llm.create_chat_completion(
                 messages=messages, stream=True, max_tokens=max_tokens,
@@ -140,6 +149,22 @@ class GGUFGenerator:
                 if text:
                     yield text
         yield from suppress_thinking(raw())
+
+    def fit_context(self, query: str, hits: list[Hit], max_tokens: int) -> list[Hit]:
+        """Drop the lowest-ranked records until prompt + answer fit the context window.
+
+        Hits arrive sorted by relevance, so the most relevant record is always kept.
+        Counted with the model's own tokenizer over the messages (template overhead
+        is covered by a fixed margin).
+        """
+        limit = self.llm.n_ctx() - max_tokens - CONTEXT_MARGIN
+        hits = list(hits)
+        while len(hits) > 1:
+            text = "\n".join(m["content"] for m in build_messages(query, hits))
+            if len(self.llm.tokenize(text.encode("utf-8"), add_bos=False)) <= limit:
+                break
+            hits.pop()
+        return hits
 
     def count_visible_tokens(self, answer: str) -> int:
         """Tokenizer estimate for visible answer, NOT engine-reported generated tokens."""

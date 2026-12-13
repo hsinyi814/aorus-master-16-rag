@@ -22,6 +22,17 @@ REPEAT="${REPEAT:-3}"
 LLAMA_VERSION="0.3.37"
 DOCUMENTED_SHA="d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5"
 
+# Prebuilt CUDA wheels load libcudart/libcublas at import time. Colab ships them under
+# /usr/local/cuda*/lib64; otherwise use the pip NVIDIA runtime packages in .venv.
+cuda_libs() {
+  local dirs
+  dirs=$(ls -d /usr/local/cuda*/lib64 2>/dev/null | while read -r d; do [ -e "$d/libcudart.so.12" ] && echo "$d"; done)
+  [ -z "$dirs" ] && dirs=$(ls -d .venv/lib/python3.*/site-packages/nvidia/*/lib 2>/dev/null | xargs -r -n1 realpath)
+  [ -n "$dirs" ] && export LD_LIBRARY_PATH="$(echo "$dirs" | paste -sd:):${LD_LIBRARY_PATH:-}"
+  return 0
+}
+cuda_libs
+
 need_uv() {
   command -v uv >/dev/null 2>&1 || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
 }
@@ -34,17 +45,30 @@ case "${1:-help}" in
   setup)
     need_uv
     if [ "${2:-cpu}" = "cuda" ]; then
-      # Install everything except llama-cpp-python, then build it once with CUDA.
+      # Install everything except llama-cpp-python, then add a CUDA build of it.
+      # Always target the project venv explicitly: on Colab, `uv pip` otherwise
+      # installs into the system Python (/usr), which `uv run` does not use.
       # (A plain `uv sync` afterwards would reinstall the CPU wheel: use `uv run --no-sync`.)
       uv sync --group dev --no-install-package llama-cpp-python
-      # Build kernels only for the GPU that is present (T4 -> 75); building every CUDA
-      # architecture can take 30-60 min on Colab. -v prints compiler progress.
-      ARCH="${CUDA_ARCH:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -1 | tr -d '. ')}"
-      ARCH="${ARCH:-75}"
-      echo "Building llama-cpp-python ${LLAMA_VERSION} with CUDA for sm_${ARCH} (about 5-10 min on Colab)..."
-      CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=${ARCH}" CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)" \
-        uv pip install --no-cache --reinstall -v "llama-cpp-python==${LLAMA_VERSION}" 2>&1 \
-        | grep --line-buffered -v "^DEBUG" | grep --line-buffered -E "Building CUDA object|Linking|Successfully|error:" || true
+      PY=.venv/bin/python
+      if ! ls /usr/local/cuda*/lib64/libcudart.so.12 >/dev/null 2>&1; then
+        uv pip install --python "$PY" nvidia-cuda-runtime-cu12 nvidia-cublas-cu12 && cuda_libs
+      fi
+      # 1) Prebuilt CUDA 12.4 wheel: seconds instead of a 15-25 min compile.
+      if uv pip install --python "$PY" --only-binary llama-cpp-python "llama-cpp-python==${LLAMA_VERSION}" \
+           --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 --index-strategy unsafe-best-match \
+         && gpu_check | grep -q True; then
+        echo "Installed prebuilt CUDA wheel"
+      else
+        # 2) Fallback: build kernels only for the GPU that is present (T4 -> 75); building
+        #    every CUDA architecture can take over an hour on Colab's 2 CPU cores.
+        ARCH="${CUDA_ARCH:-$(nvidia-smi --query-gpu=compute_cap --format=csv,noheader 2>/dev/null | head -1 | tr -d '. ')}"
+        ARCH="${ARCH:-75}"
+        echo "No usable prebuilt wheel; building for sm_${ARCH} (about 15-25 min on Colab)..."
+        CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=${ARCH}" CMAKE_BUILD_PARALLEL_LEVEL="$(nproc)" \
+          uv pip install --python "$PY" --no-cache --reinstall -v "llama-cpp-python==${LLAMA_VERSION}" 2>&1 \
+          | grep --line-buffered -v "^DEBUG" | grep --line-buffered -E "Building CUDA object|Linking|Successfully|error:" || true
+      fi
     else
       uv sync --group dev
     fi

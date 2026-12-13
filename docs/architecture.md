@@ -45,7 +45,11 @@ quantities contradict the spec or belong to a single SKU; together they give 132
 | Window fallback | items > 160 chars → 160-char windows, 40-char overlap |
 
 Each chunk is prefixed with `AORUS MASTER 16 AM6H | SKU | label` so short items keep context.
-The generator always receives the complete parent record, so citations stay at record level.
+Specification records are sent to the generator whole, so citations stay at record level. Feature-page
+records can be ~1,200 characters, so only their most relevant chunks (≤480 characters, in page order) are
+sent. `GGUFGenerator.fit_context` also counts the prompt with the model's tokenizer and drops the
+lowest-ranked records if prompt + answer would exceed `n_ctx` (2,048). This fixed a real overflow found on
+Colab (2,215 tokens) when unmoderated fallback retrieval returned several full feature records.
 
 ## Why lexical vectors instead of an embedding model
 

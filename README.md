@@ -12,7 +12,7 @@ Linux / Colab / WSL (Colab: open `notebooks/colab_reproduce.ipynb`, select a T4 
 
 ```bash
 bash scripts/run_linux.sh setup cuda     # or: setup cpu
-bash scripts/run_linux.sh test           # 182 unit tests, no model needed
+bash scripts/run_linux.sh test           # 185 unit tests, no model needed
 bash scripts/run_linux.sh eval           # moderation evaluation on all case sets, no model needed
 bash scripts/run_linux.sh model          # downloads Qwen3-1.7B-Q4_K_M.gguf and prints its SHA256
 bash scripts/run_linux.sh ask "AM6H 的螢幕有哪些特色？"
@@ -20,6 +20,10 @@ bash scripts/run_linux.sh bench          # TTFT, TPS, VRAM/RAM, 4 GiB budget che
 bash scripts/run_linux.sh bench-stream   # first visible text: raw vs clause-guarded vs buffered
 bash scripts/run_linux.sh bench-mod      # moderation on/off overhead
 ```
+
+On Colab, `setup cuda` installs the prebuilt CUDA 12.4 wheel in about a minute and only compiles (15–25 min,
+T4 kernels only) if that fails. Measured on a Colab T4 (2026-12-13, same model and data): whole-GPU peak
+1,745 MiB, TTFT 67–85 ms, 113–118 tok/s, first checked text 450 ms (clause-guarded) vs 1,198 ms (buffered).
 
 Windows (CUDA 12.4): `scripts/setup_cuda_windows.ps1`, then the matching `*_windows.ps1` scripts.
 Details: [docs/reproduction.md](docs/reproduction.md).
