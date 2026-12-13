@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def test_all_development_policy_cases():
     mod=Moderation()
-    rows=json.loads((ROOT/'data/moderation_cases.json').read_text(encoding='utf-8'))
+    rows=json.loads((ROOT/'data/moderation_dev.json').read_text(encoding='utf-8'))
     for row in rows:
         decision=mod.input(row['question'])
         assert decision.action==row['expected_action'],row['id']

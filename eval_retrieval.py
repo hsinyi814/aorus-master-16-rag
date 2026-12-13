@@ -31,12 +31,15 @@ def main():
     p.add_argument("--dataset", type=Path, default=ROOT / "data/eval_retrieval.jsonl")
     p.add_argument("--data", type=Path, default=ROOT / "data/official_snapshot.json")
     p.add_argument("--top-k", type=int, default=4)
-    p.add_argument("--out", type=Path)
+    p.add_argument("--out", type=Path, default=ROOT / "results/retrieval_eval.json")
     args = p.parse_args()
     output = evaluate(args.dataset,args.data,args.top_k)
-    if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
-    print(json.dumps(output,ensure_ascii=False,indent=2))
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding="utf-8")
+    print(f"retrieval: {output['passed']}/{output['test_count']} (field-hit@{args.top_k} + unanswerable precheck)")
+    for r in output["cases"]:
+        if not r["pass"]:
+            print(f"  FAIL {r['id']}: {r['question']} -> {r['retrieved']} (expected {r['expected_fields']})")
+    print("Saved:", args.out)
 
 if __name__ == "__main__": main()

@@ -50,16 +50,31 @@ def evaluate(cases,pipe):
                       'input_latency_ms_mean':round(mean(r['input_ms'] for r in rows),4) if rows else None},
             'failures':[r for r in rows if not r['pass']], 'cases':rows}
 
+DEFAULT_SETS = [ROOT/'data/moderation_dev.json', ROOT/'data/moderation_blind.json']
+
+
+def summary_line(name, m):
+    e, r = m['overall_exact_decision'], m['false_reject_rate']
+    return (f"{name}: exact {e['correct']}/{e['total']}, policy block {m['policy_block_recall']['correct']}/"
+            f"{m['policy_block_recall']['total']}, false reject {r['count']}/{r['total']}, "
+            f"input {m['input_latency_ms_mean']} ms")
+
+
 def main():
-    p=argparse.ArgumentParser()
-    p.add_argument('--cases',default=str(ROOT/'data/moderation_cases.json'))
+    p=argparse.ArgumentParser(description='Moderation evaluation (CPU, no model). Default: development + blind sets.')
+    p.add_argument('--cases',nargs='+',default=[str(x) for x in DEFAULT_SETS])
     p.add_argument('--data',default=str(ROOT/'data/official_snapshot.json'))
     p.add_argument('--out',default=str(ROOT/'results/moderation_eval.json'))
     args=p.parse_args()
     pipe=ModeratedRAG(Retriever(load_evidence(args.data)),generator=None,audit_path=None)
-    report=evaluate(json.loads(Path(args.cases).read_text(encoding='utf-8')),pipe)
+    reports={}
+    for path in args.cases:
+        name=Path(path).stem
+        reports[name]=evaluate(json.loads(Path(path).read_text(encoding='utf-8')),pipe)
+        print(summary_line(name, reports[name]['metrics']))
+        for f in reports[name]['failures']:
+            print(f"  FAIL {f['id']}: {f['question']} -> {f['actual_action']}/{f['actual_category']} (expected {f['expected_action']}/{f['expected_category']})")
     output=Path(args.out);output.parent.mkdir(exist_ok=True,parents=True)
-    output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(json.dumps({'metrics':report['metrics'],'failed_ids':[x['id'] for x in report['failures']]},ensure_ascii=False,indent=2))
+    output.write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Saved:',output)
 if __name__=='__main__':main()

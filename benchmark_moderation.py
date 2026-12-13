@@ -90,7 +90,7 @@ def main():
     ap.add_argument('--top-k',type=int,default=4)
     ap.add_argument('--repeat',type=int,default=3)
     ap.add_argument('--seed',type=int,default=20261211)
-    ap.add_argument('--cases',default=str(ROOT/'data/moderation_cases.json'))
+    ap.add_argument('--cases',default=str(ROOT/'data/moderation_dev.json'))
     ap.add_argument('--out',default=str(ROOT/'results/moderation_comparison.json'))
     a=ap.parse_args()
     cases=[x for x in json.loads(Path(a.cases).read_text(encoding='utf-8')) if x.get('benchmark')]

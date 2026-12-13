@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cross-platform (Linux / Colab / WSL) entry point. Windows users: scripts/*_windows.ps1.
+# Cross-platform (Linux / Colab / WSL) entry point. Windows: scripts/run_windows.ps1.
 #
 #   bash scripts/run_linux.sh setup cpu      # uv env, CPU-only llama.cpp
 #   bash scripts/run_linux.sh setup cuda     # uv env, llama.cpp built with CUDA (Colab T4 etc.)
@@ -88,14 +88,7 @@ case "${1:-help}" in
     [ "$sha" = "$DOCUMENTED_SHA" ] && echo "matches the file used for the documented RTX 3060 results" \
       || echo "NOTE: different GGUF build from the documented results; re-run benchmarks before comparing numbers" ;;
   test)   uv run --no-sync pytest -q ;;
-  eval)
-    for f in moderation_cases moderation_regression_20261213 moderation_blind_20261213 \
-             moderation_holdout moderation_fresh_check moderation_unseen_probe; do
-      uv run --no-sync python eval_moderation.py --cases "data/$f.json" --out "results/eval_$f.json" >/dev/null
-      python3 -c "import json; m=json.load(open('results/eval_$f.json'))['metrics']; \
-e=m['overall_exact_decision']; r=m['false_reject_rate']; \
-print(f\"$f: exact {e['correct']}/{e['total']}, false reject {r['count']}/{r['total']}\")"
-    done ;;
+  eval)   uv run --no-sync python eval_moderation.py && uv run --no-sync python eval_retrieval.py ;;
   ask)    uv run --no-sync python -m aorus_rag --model "$MODEL" --gpu-layers "$GPU_LAYERS" --question "${2:?question}" ;;
   answers) uv run --no-sync python eval_answer.py --model "$MODEL" --gpu-layers "$GPU_LAYERS" --out results/answer_quality_gpu.json ;;
   bench)

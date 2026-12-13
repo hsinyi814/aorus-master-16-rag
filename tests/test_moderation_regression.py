@@ -1,27 +1,13 @@
-"""Regression cases found by an external review on 2026-12-13 (used for tuning).
+"""Moderation edge cases: unlisted products, SKU comparisons, hardware wording, peripherals.
 
-The separate blind set data/moderation_blind_20261213.json was written before the
-rule changes and run once afterwards; it is reported in benchmark_moderation.md and
-is intentionally NOT asserted at 100% here.
+All development cases (data/moderation_dev.json) are asserted in test_moderation.py.
+The blind set (data/moderation_blind.json) is reported, not asserted at 100%.
 """
-import json
 from pathlib import Path
-import pytest
 from aorus_rag.moderation import Moderation, foreign_entities
 
 ROOT = Path(__file__).resolve().parents[1]
 M = Moderation()
-CASES = json.loads((ROOT / "data/moderation_regression_20261213.json").read_text(encoding="utf-8"))
-
-
-@pytest.mark.parametrize("case", CASES, ids=[c["id"] for c in CASES])
-def test_regression_case(case):
-    d = M.input(case["question"])
-    assert d.action == case["expected_action"], (case["question"], d)
-    if case["expected_action"] != "ALLOW":
-        assert d.category == case["expected_category"], (case["question"], d)
-
-
 def test_unlisted_brand_in_comparison_is_detected_without_alias():
     assert foreign_entities("Is the Framework 16 faster than AM6H?", M.config) == ["Framework"]
     assert M.input("Is the Framework 16 faster than AM6H?").category == "competitor"

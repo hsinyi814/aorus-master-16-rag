@@ -177,7 +177,7 @@ def main():
     p = argparse.ArgumentParser(description="Generate reviewable structured snapshot from official HTML")
     p.add_argument("--html", type=Path, help="Saved official HTML; preferred reproducible source")
     p.add_argument("--fetch", action="store_true", help="Request the official page directly")
-    p.add_argument("--out", type=Path, default=Path("data/candidate_from_html.json"))
+    p.add_argument("--out", type=Path, default=Path("results/candidate_from_html.json"))
     args = p.parse_args()
     if args.fetch == bool(args.html):
         p.error("Select exactly one: --html PATH or --fetch")

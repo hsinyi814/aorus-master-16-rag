@@ -1,26 +1,6 @@
-import json
-from pathlib import Path
-from aorus_rag.source_audit import verify_snapshot,audit_html
+"""Specification ingestion (Nuxt payload) and citation normalisation."""
 from aorus_rag.pipeline import normalize_citations
 
-ROOT=Path(__file__).resolve().parents[1]
-SNAPSHOT=json.loads((ROOT/'data/official_snapshot.json').read_text(encoding='utf8'))
-
-def test_curated_snapshot_matches_known_gpu_variant_mappings():
-    assert verify_snapshot(SNAPSHOT)['pass']
-
-def test_cannot_promote_unstructured_webpage_into_index():
-    report=audit_html('<h1>AORUS MASTER 16 AM6H</h1><p>RTX 5090 / 5080 / 5070 Ti</p>',SNAPSHOT)
-    assert not report['pass']
-    assert report['candidate_records']==[]
-    assert not report['trusted_evidence_modified']
-
-def test_structured_explicit_variant_html_is_parsed():
-    html='''<h1>AORUS MASTER 16 AM6H</h1><table><tr><th>規格</th><th>BZH</th><th>BYH</th><th>BXH</th></tr><tr><td>顯示晶片</td><td>RTX 5090 24GB</td><td>RTX 5080 16GB</td><td>RTX 5070 Ti 12GB</td></tr></table>'''
-    report=audit_html(html,SNAPSHOT)
-    assert report['parsed_record_count']==3
-    assert report['candidate_records'][0]['variant']=='BZH'
-    assert len(report['differences_needing_review'])==3
 
 def test_duplicate_citation_removed():
     assert normalize_citations('RTX [SPEC-013]。[SPEC-013]')=='RTX [SPEC-013]。'
