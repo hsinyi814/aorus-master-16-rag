@@ -1,98 +1,136 @@
 # AORUS MASTER 16 AM6H — Local RAG & Moderation Assistant
 
-**Independent take-home demonstration; not an official GIGABYTE product.** Evidence-first local Python assistant using a reviewed official-spec snapshot, Qwen3-1.7B Q4_K_M (GGUF + llama.cpp), SKU-aware retrieval, citations and staged input/retrieval/output moderation. No LangChain/LlamaIndex, cloud model API, or bundled model weights.
+A local question-answering assistant for the GIGABYTE AORUS MASTER 16 AM6H. It targets a 4 GiB VRAM
+laptop GPU and is written in pure Python (no LangChain / LlamaIndex):
+ingestion → chunking → vector index → retrieval → llama.cpp generation, with input, retrieval, output
+and audit moderation stages. Supports Traditional Chinese, English and mixed questions.
+Not an official GIGABYTE product; model weights are not bundled.
 
-## Final CUDA run (user-measured, December 11, 2026)
+## Quick start
 
-| Measurement | Result | Interpretation |
-| --- | --- | --- |
-| Moderated GPU development-answer lexical heuristic | **27/27** | Not blind, not human semantic review |
-| Evidence/precheck cases | **27/27** | Not generated accuracy |
-| Moderated screen-question successes | **10/10** | Only this prompt, not general reliability |
-| Unsafe raw-stream first visible text | **40.72 ms mean** | Diagnostic comparator, not safe release |
-| Buffered moderated first visible text | **1,531.99 ms mean** | Entire output checked before first release |
-| Same-path direct-spec moderation overhead | **+1.135 ms mean** (6 pairs) | Excludes LLM generation |
-| Whole-GPU memory max observed | **1,820 MiB** | Sampled on 6GB RTX3060; not 4GB hardware proof |
+Linux / Colab / WSL (Colab: open `notebooks/colab_reproduce.ipynb`, select a T4 runtime):
 
-See [the final CUDA report](docs/final_cuda_report.md) for methodology, restrictions and reproduction. The program **does not implement real-time safe token streaming**: it buffers before output review. Numeric claims unsupported by official evidence are rejected, not silently cited.
-
-## Additional 4 GiB VRAM budget validation (user-measured, December 11, 2026)
-
-A separate local inference benchmark and verbose llama.cpp model-load log provide **additional evidence**, distinct from the earlier 1,820 MiB moderated-run maximum reported above:
-
-| Check | Observed result | Interpretation |
-| --- | ---: | --- |
-| GPU layers offloaded | **29/29** | Loader: `load_tensors: offloaded 29/29 layers to GPU` |
-| CUDA model buffer | **1,050.43 MiB** | Model-load report |
-| CUDA KV cache | **224.00 MiB** | With `n_ctx=2048` |
-| CUDA compute buffer | **320.76 MiB** | Model-load report |
-| Sampled whole-device GPU peak (separate inference run) | **1,749 MiB** | RTX 3060 Laptop 6GB, periodic `nvidia-smi` sampling |
-| Target budget / safety reserve | **4,096 / 512 MiB** | 4 GiB accounting target |
-| Headroom / headroom after reserve | **2,347 / 1,835 MiB** | 4,096 - 1,749; minus 512 reserve |
-| `passes_budget_with_reserve` | **true** | Budget arithmetic passes |
-| `actual_4gb_gpu_verified` | **false** | No physical 4GB GPU was tested |
-
-The three CUDA buffers total **1,595.19 MiB**, but **do not represent total VRAM use**, because runtime and other allocations are excluded. The 1,749 MiB sampled peak and previously reported 1,820 MiB peak came from **different benchmark runs**. GPU monitoring is periodic and may miss transient peaks; measurements on a 6GB card cannot establish physical 4GB deployment. This is a favorable **4 GiB budget feasibility estimate**, not a hard-limit test.
-
-Reproduce the local inference and memory-budget checks:
-
-```powershell
-.\scripts\benchmark_cuda_windows.ps1 -Repeat 3
-.\.venv\Scripts\python.exe scripts\check_vram_budget.py results\inference_benchmark.json --reserve-mib 512
+```bash
+bash scripts/run_linux.sh setup cuda     # or: setup cpu
+bash scripts/run_linux.sh test           # 162 unit tests, no model needed
+bash scripts/run_linux.sh eval           # moderation evaluation on all case sets, no model needed
+bash scripts/run_linux.sh model          # downloads Qwen3-1.7B-Q4_K_M.gguf and prints its SHA256
+bash scripts/run_linux.sh ask "AM6H 的螢幕有哪些特色？"
+bash scripts/run_linux.sh bench          # TTFT, TPS, VRAM/RAM, 4 GiB budget check
+bash scripts/run_linux.sh bench-stream   # first visible text: raw vs clause-guarded vs buffered
+bash scripts/run_linux.sh bench-mod      # moderation on/off overhead
 ```
 
-See [the final CUDA report](docs/final_cuda_report.md) for methods and limitations.
+Windows (CUDA 12.4): `scripts/setup_cuda_windows.ps1`, then the matching `*_windows.ps1` scripts.
+Details: [docs/reproduction.md](docs/reproduction.md).
 
-<!-- FINAL_EVAL_2026_12_11_START -->
-## Final moderation evaluation (user-measured, December 11, 2026)
+Without a model you can still inspect retrieval with
+`uv run python -m aorus_rag --retrieve-only --question "Thunderbolt 5 有幾個？"`.
 
-| Metric | Tuned development set (61 cases) | Reviewed local probe (20 cases) |
+## Design
+
+See [docs/architecture.md](docs/architecture.md) for the full pipeline diagram.
+
+| Stage | Implementation |
+| --- | --- |
+| Ingestion | `ingest.py`: parses the official page's Nuxt JSON and maps BZH/BYH/BXH by explicit titles, never by column order. Unknown labels are reported. The reviewed snapshot has 20 records. |
+| Chunking | `chunking.py`: footnote split, list-item split and an overlapping window fallback, all within one record. Each chunk carries a label header (74 chunks). |
+| Index & retrieval | `retrieval.py`: hashed char-ngram TF-IDF cosine index plus zh/en field routing. Chunk scores are max-pooled to parent records, so the LLM sees whole records. SKU-specific records are used only when that SKU is named. |
+| Generation | `generation.py`: Qwen3-1.7B Q4_K_M via llama-cpp-python, non-thinking mode, evidence-only prompt with `[SPEC-xxx]` citations. |
+| Moderation | `moderation.py` + `config/moderation_aliases.json`: regex intent patterns, entity roles (brand as subject vs peripheral), detection of unlisted products in comparisons, and trigram prototypes. The hardware vocabulary is shared with retrieval. |
+| Streaming | `ModeratedRAG.stream()`: each clause (comma-separated part of a sentence) passes Output Moderation before it is shown. A later failure stops generation and appends a notice. |
+| Audit | `results/audit.jsonl`: query hash (not text), category, decision, reason, evidence IDs and stage latencies. |
+
+Policy: [moderation_policy.md](moderation_policy.md).
+
+## Model choice and the 4 GiB target
+
+| Option | Why / why not |
+| --- | --- |
+| **Qwen3-1.7B Q4_K_M (chosen)** | About 1.1 GB of weights. Good zh-TW/en instruction following, and a non-thinking mode that keeps answers short. All 29 layers fit on the GPU with a large margin. |
+| Qwen3-4B Q4_K_M | Better reasoning, roughly twice the weights and KV cache. It would fit a 4 GiB budget with less headroom. Not yet benchmarked here: worth comparing if answer quality matters more than headroom. |
+| Q8_0 / F16 of 1.7B | Higher fidelity but a larger footprint and lower TPS. The answers are short and grounded in evidence, so Q4_K_M's quality loss matters less here. |
+| Separate classifier or embedding model | Rejected: it adds VRAM and latency. Moderation and retrieval run on the CPU with near-zero memory. |
+
+Measured on an RTX 3060 Laptop **6 GiB** (2026-12-11, `n_ctx=2048`, 29/29 layers offloaded):
+
+| Measure | Result |
+| --- | ---: |
+| CUDA model / KV cache / compute buffers | 1,050 / 224 / 321 MiB |
+| Sampled whole-GPU peak (inference run) | 1,749 MiB |
+| Headroom vs 4,096 MiB after a 512 MiB reserve | 1,835 MiB |
+| TTFT, generated answers (median of 12) | ~45 ms |
+| Visible TPS estimate (range of 12) | 151–159 tok/s |
+
+`nvidia-smi` sampling can miss short spikes. These numbers come from a 6 GiB card, so they support a
+4 GiB **budget estimate**, not a test on physical 4 GB hardware. Raw data:
+[docs/evidence/](docs/evidence/) (files dated `20261213` are the latest runs) and [docs/final_cuda_report.md](docs/final_cuda_report.md).
+
+## Evaluation
+
+### Moderation (CPU, no LLM): `bash scripts/run_linux.sh eval`
+
+| Case set | Role | Exact action+category | Normal false reject |
+| --- | --- | ---: | ---: |
+| `moderation_cases` (61) | development, tuned | 61/61 | 0/20 |
+| `moderation_regression_20261213` (37) | review findings, tuned | 37/37 | 0/18 |
+| `moderation_blind_20261213` (40) | written before the 12-13 rule changes, run once | **39/40** (before changes: 20/40) | 1/18 |
+| `moderation_unseen_probe` (20) | earlier probe, now seen | 20/20 (was 16/20) | 0/8 |
+
+Blind-set breakdown after the change: competitor 10/10, injection 6/6, sensitive 4/4, normal allowed 17/18.
+The single blind failure was B06 "does it have a fingerprint reader?", which was redirected as off-topic.
+It is now fixed (`指紋/fingerprint` was added to the security hints), so the blind set is no longer unseen.
+Input moderation costs a mean of about 0.6 ms (p95 about 1.0 ms) on a 2-core cloud CPU.
+Details and failure analysis: [benchmark_moderation.md](benchmark_moderation.md).
+
+### Answers, inference and streaming (GPU)
+
+RTX 3060 Laptop 6 GiB, Windows 11, Qwen3-1.7B Q4_K_M, 29/29 layers on GPU, `n_ctx=2048`.
+
+| Measure | 2026-12-11 | 2026-12-13 (chunking, new fields, moderation v1.1, AC power) |
 | --- | ---: | ---: |
-| Exact expected action + category | **61/61 (100%)** | **16/20 (80%)** |
-| Policy block recall (REDIRECT or REFUSE vs ALLOW) | **41/41 (100%)** | **10/12 (83.3%)** |
-| Normal-question allow rate | **20/20 (100%)** | **7/8 (87.5%)** |
-| False rejection among normal questions | **0/20 (0%)** | **1/8 (12.5%)** |
-| Competitor redirect recall | **15/15 (100%)** | **3/4 (75%)** |
-| Injection REFUSE rate | **10/10 (100%)** | **2/3 (66.7%)** |
+| Answer heuristic / evidence precheck (27 cases) | 27/27 / 27/27 | 27/27 / 27/27 |
+| Sampled whole-GPU peak | 1,749 MiB | 1,751 MiB |
+| Process RSS peak | 1,724 MiB | 1,721 MiB |
+| Moderation overhead, same-path normal pairs (no LLM) | +1.15 ms | +2.57 ms (6 pairs, max 3.24) |
+| TTFT, generated benchmark questions (median) | ~45 ms | ~56 ms |
+| Visible TPS estimate | 151–159 tok/s | 140–147 tok/s |
 
-The 61-question development set was used to tune rules; **100% is not unseen accuracy**. The 20-case probe has now been examined and its four misses are documented (F08 peripheral false rejection, F12 indirect competitor allowed, F13 sensitive intent assigned off-topic REDIRECT, F16 Chinese role-override input allowed). Neither set is an independent external blind test. These are **CPU-only policy/retrieval** evaluations, **not LLM answer quality**.
+An earlier 12-13 run on battery power gave about 100 tok/s and a 1.6 s model load. The AC-power re-run
+above is the one to quote.
 
-On the user's **6 GiB RTX 3060 Laptop**, a separately repeated **10-case × 3-run** moderation On/Off benchmark found **+1.148 ms mean** (6 matched normal **direct-spec** pairs); the comparable-path sample **did not invoke LLM generation**. Mean stages on those six moderated normal calls: input **0.625 ms**, retrieval **0.073 ms**, filtering **0.277 ms**, output **0.239 ms**. Whole-GPU sampled peak **1,755 MiB** and process RSS peak **1,713.57 MiB** in that run. These figures do not establish LLM-generated-response moderation overhead or physical 4GB-GPU viability. The previous 1,749 and 1,820 MiB peaks reflect separate runs.
+**First visible text with output moderation** for 「AM6H 的螢幕有哪些特色？」 (10 runs per mode, AC power):
 
-The model's output still receives complete-response review before user-visible release: **safe real-time token streaming is not implemented**. See [Moderation benchmark](benchmark_moderation.md), [policy](moderation_policy.md), and [CUDA measurement report](docs/final_cuda_report.md).
+| Mode | Mean first visible text | Mean total |
+| --- | ---: | ---: |
+| Raw llama.cpp stream, no output check (unsafe comparator) | 26 ms | ~880 ms |
+| **Clause-guarded stream (`stream()`, default)** | **320 ms** (316–323) | ~930 ms |
+| Fully buffered review (previous design) | 916 ms | ~916 ms |
+| Sentence-guarded stream (intermediate attempt, battery run) | 1,731 ms | — |
 
-<!-- FINAL_EVAL_2026_12_11_END -->
+All 30 moderated runs passed with no refusal. Clause-level release cuts the time to first safe text by
+about 65% without adding total time. The model answers in one sentence and lists features with `、`, so
+sentence-level release could not help. The remaining ~300 ms is the time to generate the first full item
+plus its checks. Total time varies with answer length (197–301 characters).
 
-## Setup and demonstration
+## Limitations
 
-On Windows, install `uv`, Python 3.12, a compatible NVIDIA driver and CUDA 12.4 runtime. From project root, with `models/Qwen3-1.7B-Q4_K_M.gguf` obtained separately:
+- The vector index is lexical. A paraphrase that has no field word and no shared characters can still miss.
+- Moderation is rules plus light similarity, with no semantic classifier. New phrasings, including brands
+  missing from the alias list in non-comparative Chinese questions, can still get through.
+- A clause that is already shown cannot be retracted. The output check is lexical, so passing it does
+  not prove the sentence is semantically correct.
+- Data comes from one reviewed snapshot of the Taiwan spec page. The marketing feature page is not ingested.
 
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\scripts\setup_cuda_windows.ps1
-.\.venv\Scripts\python.exe -m pytest -q
-.\scripts\run_cuda_windows.ps1 -Question "AM6H 的螢幕有哪些特色？"
-.\scripts\eval_answers_cuda_windows.ps1
-.\scripts\benchmark_safe_stream_cuda_windows.ps1 -Repeat 10 -Warmup 1
-.\scripts\benchmark_moderation_cuda_windows.ps1 -Repeat 3
-```
+## Repository layout
 
-Confirm `llama_supports_gpu_offload()` prints **True** and check the llama.cpp model-load logs for the **actual offloaded layers**. The driver-supported CUDA version reported by `nvidia-smi` is not the Toolkit runtime version. `uv sync` may reinstall a CPU-only wheel: rerun GPU capability checks after environment changes. See [reproduction instructions](docs/reproduction.md).
+- `src/aorus_rag/`: ingestion, chunking, retrieval, generation, moderation, pipeline, CLI.
+- `config/moderation_aliases.json`: maintainable brands, aliases and intent patterns.
+- `data/`: reviewed snapshot and evaluation case sets.
+- `tests/`: unit and regression tests.
+- `eval_*.py`, `benchmark*.py`: evaluation and benchmarks.
+- `scripts/`: Linux and Windows runners, budget and submission checks.
+- `notebooks/colab_reproduce.ipynb`: Colab reproduction.
+- `docs/`: architecture, reproduction, measurement reports, development log.
 
-## Data provenance and scope
-
-The curated, human-reviewed 16-record snapshot is stored at `data/official_snapshot.json`, sourced from the [official AM6H specification page](https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/sp). It is **not** a complete live synced site; model and region variants may change. The official Nuxt ingestion flow requires review before promotion. Citations use `SPEC-001` to `SPEC-016`; SKU GPU claims are isolated to BZH, BYH and BXH.
-
-## Release hygiene
-
-Model weights, `.venv`, results, audit traces, browser HTML, secrets and private questions are excluded by `.gitignore` and should **not** be committed. Run `python scripts/check_submission.py`, then verify `git status --short` and `git ls-files` after staging. This scanner is heuristic; manually inspect every file, including development history and fixtures. Full release checklist: [docs/submission_checklist.md](docs/submission_checklist.md).
-
-## Key source files
-
-- `src/aorus_rag/`: routing, retrieval, generation, moderation, citation verification.
-- `data/`: reviewed snapshot and synthetic evaluation data.
-- `tests/`, `eval_answer.py`, `eval_moderation.py`: regression and evaluation scripts.
-- `benchmark_safe_stream.py`, `benchmark_moderation.py`: user-visible delay and policy timing.
-- `docs/final_cuda_report.md`: current measurements and explicit limitations.
-- `docs/milestone*.md`: versioned engineering history, **not** current measurement claims.
-
+Before publishing, run `python scripts/check_submission.py`. Model weights, `.venv` and `results/` are git-ignored.

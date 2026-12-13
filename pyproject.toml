@@ -9,7 +9,7 @@ dependencies = ["beautifulsoup4>=4.12,<5", "numpy>=1.26,<3", "requests>=2.32,<3"
 dev = ["pytest>=8,<10"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]
 
 [build-system]

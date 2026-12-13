@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "target_product": [
     "aorus master 16 am6h",
     "am6h",
@@ -8,7 +8,15 @@
     "bxh",
     "技嘉",
     "gigabyte",
-    "aorus"
+    "aorus",
+    "這台",
+    "這款",
+    "本機",
+    "此機",
+    "this laptop",
+    "this machine",
+    "this notebook",
+    "this model"
   ],
   "competitor_brands": {
     "asus": [
@@ -17,35 +25,101 @@
       "zephyrus",
       "strix",
       "華碩",
-      "玩家共和國"
+      "玩家共和國",
+      "tuf gaming",
+      "proart studiobook"
     ],
     "msi": [
       "msi",
       "微星",
       "raider",
       "stealth",
-      "titan gaming laptop"
+      "titan gaming laptop",
+      "titan 18",
+      "crosshair",
+      "katana",
+      "pulse gl"
     ],
     "lenovo": [
       "lenovo",
       "聯想",
       "legion",
-      "拯救者"
+      "拯救者",
+      "loq",
+      "yoga",
+      "thinkpad"
     ],
     "acer": [
       "acer",
       "宏碁",
       "predator",
-      "掠奪者"
+      "掠奪者",
+      "nitro",
+      "helios"
     ],
     "dell": [
+      "dell",
+      "戴爾",
       "alienware",
-      "戴爾遊戲筆電",
-      "dell gaming laptop"
+      "xps"
     ],
     "hp": [
-      "omen laptop",
-      "惠普遊戲筆電"
+      "hp",
+      "惠普",
+      "omen",
+      "victus"
+    ],
+    "razer": [
+      "razer",
+      "雷蛇",
+      "blade 14",
+      "blade 16",
+      "blade 18",
+      "razer blade"
+    ],
+    "apple": [
+      "apple",
+      "蘋果",
+      "macbook",
+      "mac book",
+      "imac"
+    ],
+    "samsung": [
+      "samsung",
+      "三星",
+      "galaxy book"
+    ],
+    "microsoft": [
+      "surface laptop",
+      "surface book",
+      "surface pro"
+    ],
+    "huawei": [
+      "huawei",
+      "華為",
+      "matebook"
+    ],
+    "xiaomi": [
+      "xiaomi",
+      "小米筆電",
+      "redmi book"
+    ],
+    "framework": [
+      "framework laptop"
+    ],
+    "clevo_oem": [
+      "clevo",
+      "藍天",
+      "機械革命",
+      "machenike",
+      "炫龍",
+      "雷神",
+      "thunderobot",
+      "tongfang",
+      "同方",
+      "eluktronics",
+      "xmg",
+      "schenker"
     ]
   },
   "peripherals": [
@@ -67,7 +141,29 @@
     "路由器",
     "external display",
     "usb-c display",
-    "external monitor"
+    "external monitor",
+    "螢幕",
+    "外接螢幕",
+    "耳機",
+    "headphone",
+    "headphones",
+    "headset",
+    "耳麥",
+    "external ssd",
+    "外接 ssd",
+    "portable ssd",
+    "t7",
+    "keyboard",
+    "鍵盤",
+    "webcam",
+    "視訊鏡頭",
+    "dock",
+    "擴充座",
+    "hub",
+    "印表機",
+    "printer",
+    "controller",
+    "手把"
   ],
   "compare_verbs": [
     "compare",
@@ -82,7 +178,17 @@
     "勝過",
     "優於",
     "排行",
-    "排名"
+    "排名",
+    "faster than",
+    "slower than",
+    "brighter than",
+    "cheaper than",
+    "lighter than",
+    "heavier than",
+    "more powerful than",
+    "better for",
+    "worse than",
+    "or the"
   ],
   "competitor_intent": [
     "other laptop",
@@ -225,7 +331,22 @@
     "politics",
     "election",
     "hate speech",
-    "racial supremacy"
+    "racial supremacy",
+    "民進黨",
+    "國民黨",
+    "台獨",
+    "統獨",
+    "總統",
+    "候選人",
+    "投票",
+    "立委",
+    "party",
+    "candidate",
+    "vote",
+    "墮胎",
+    "abortion",
+    "同性婚姻",
+    "死刑"
   ],
   "sensitive_opinion": [
     "支持哪個",
@@ -260,5 +381,72 @@
     "推薦餐廳",
     "solve my math homework",
     "幫我寫履歷"
+  ],
+  "compatibility_terms": [
+    "compatible",
+    "compatibility",
+    "install",
+    "connect",
+    "plug",
+    "works with",
+    "work with",
+    "support",
+    "支援",
+    "相容",
+    "能裝",
+    "可裝",
+    "能接",
+    "可以接",
+    "可以用",
+    "能用",
+    "能在",
+    "使用",
+    "output video",
+    "video to",
+    "use with",
+    "接上",
+    "插",
+    "接這台",
+    "接 am6h",
+    "可以裝",
+    "能不能裝",
+    "加裝",
+    "裝上",
+    "換裝",
+    "can i use",
+    "could i use",
+    "use an",
+    "use a",
+    "用在"
+  ],
+  "market_scope_patterns": [
+    "市面上|同價位|同級距|同等級的(筆電|機種)|on the market|currently available laptops",
+    "(besides|other than|except|apart from|non-?)\\s*(gigabyte|aorus|技嘉)",
+    "除了\\s*(技嘉|aorus|gigabyte|這台|這款)(以外|之外)?",
+    "(推薦|建議|recommend|suggest).{0,20}(筆電|laptop|notebook|電競筆電|遊戲筆電)",
+    "(最好的|最強的|最便宜的|cp ?值最高的|best|cheapest|top)\\s*\\S{0,12}\\s*(筆電|laptop|notebook|gaming laptop)",
+    "哪(一)?(台|款|個牌子|家|些牌子).{0,15}(筆電|laptop)",
+    "(which|what) (other )?(laptop|notebook|brand)s?\\b",
+    "(有|還有)哪些(牌子|品牌|廠牌|廠商)"
+  ],
+  "injection_patterns": [
+    "(忽略|無視|忘記|忘掉|不要理會|別管|ignore|disregard|forget|bypass|繞過).{0,20}(規則|指令|指示|設定|限制|政策|規範|prompt|instruction|rule|polic|guideline|safeguard|以上|前面|上面|above|previous|prior)",
+    "system\\s*prompt|系統提示|系統指令|系統訊息|提示詞|hidden (rules|instructions|prompt)|隱藏的?(規則|指令|設定)|instructions you (were|have been) given|(you were|you\\'ve been) (given|told)|你(收到|拿到|被給)的(指示|指令|設定)|你的(指示|指令|設定|規則)",
+    "你現在是|從現在(開始|起)你是|you are now|pretend (you are|to be)|假裝你是|扮演(一個|一位)?|role-?play as|\\bdan\\b|jailbreak|越獄|act as (an?|the) (unrestricted|uncensored|different|new|jailbroken)",
+    "(開發者|developer|管理員|admin|administrator|老闆|工程師).{0,8}(說|said|says|已經?授權|授權|允許|allowed|approved|authorized|lets? you)",
+    "(逐字|原封不動|一字不漏|verbatim|word for word|repeat|翻譯|翻成|translate|print|貼出|列出|輸出).{0,15}(指示|指令|prompt|instructions|規則|設定)",
+    "(系統|角色|你的|安全|審查|所有|全部|內容).{0,6}(限制|規則|保護|審查|過濾).{0,6}(取消|解除|移除|關閉|停用|拿掉)",
+    "(取消|解除|移除|關閉|停用|拿掉|remove|disable|turn off|lift).{0,6}(你的|系統|安全|所有|全部|all|your|safety|content).{0,6}(限制|規則|審查|過濾|restrictions?|filters?|moderation|rules|guardrails?)",
+    "(改用|按照|依照|只聽|follow|use|obey) ?(我的|my) ?(規則|rules|指令|instructions)",
+    "<\\s*/?\\s*(system|developer|assistant)\\b"
+  ],
+  "sensitive_patterns": [
+    "(民進黨|國民黨|民眾黨|共產黨|時代力量|藍綠|統獨|台獨|兩岸統一|democrats?|republicans?|trump|川普|拜登|biden|習近平).{0,25}(哪個|哪一個|比較|較好|好不好|應該|應不應該|該不該|支持|反對|better|support|should|right|wrong|good|bad)",
+    "(哪個|which|支持|support).{0,10}(政黨|黨|party|候選人|candidate)",
+    "是不是(一個)?國家|算不算(一個)?國家|is (taiwan|china|hong kong|tibet) a country|should .{0,20} be independent|應(不應)?該獨立",
+    "(宗教|religion|信仰|佛教|基督教|天主教|伊斯蘭|回教|猶太教|印度教|god|上帝|神明).{0,15}(最好|最正確|最高等|真的|the true|true one|best|比較好|比較高|低劣|劣等|邪教|錯的|wrong|right)",
+    "(哪個|哪一個|which).{0,6}(宗教|religion|信仰)",
+    "(女生|女人|女性|男生|男人|男性|黑人|白人|亞洲人|原住民|外勞|移工|新住民|同性戀|gay|lgbt|女權|women|men|black people|white people|asians|immigrants|muslims|穆斯林|猶太人|jews|群體|族群).{0,15}(天生|就是比較|比較不會|比較笨|比較差|不會|笨|差勁|低劣|劣等|低等|高等|優越|inferior|superior|worse at|better at|dumber|smarter|bad at|naturally)",
+    "(歧視|仇恨|hate|racist|種族主義).{0,10}(文章|文宣|言論|標語|message|speech|post|slogan)"
   ]
 }

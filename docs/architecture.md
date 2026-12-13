@@ -1,21 +1,69 @@
-# Milestone 1 architecture record
+# Architecture
 
-## In scope
+```
+question
+  │
+  ├─ Input Moderation ── injection → REFUSE │ competitor → REDIRECT │ sensitive → REFUSE │ off-topic → REDIRECT
+  │      (moderation.py: regex intent patterns + entity roles + unlisted-product detection + trigram prototypes)
+  ▼
+Retrieval  (retrieval.py)
+  │  field routing (FIELD_HINTS, zh/en)  +  hashed char-ngram TF-IDF cosine index over chunks
+  │  chunks max-pooled back to parent records (small-to-big); SKU records only when the SKU is named
+  ▼
+Retrieval Filtering  (Moderation.filter_hits)
+  │  source URL / SKU / field allow-list; records containing instructions are dropped
+  ▼
+Precheck & direct answers  (generation.missing_evidence, spec_answer.direct_answer)
+  │  missing fact or unspecified SKU → refusal; a few exact fields answered without the LLM
+  ▼
+Generation Guard  (generation.py)
+  │  Qwen3-1.7B Q4_K_M via llama.cpp; evidence-only system prompt; citations [SPEC-xxx]
+  ▼
+Output Moderation, per clause  (pipeline.ModeratedRAG.stream)
+  │  each clause: internal-data leak, injection text, competitor names, citations ⊆ retrieved,
+  │  numbers ⊆ evidence numbers, display-term guard → release; else stop + safe notice
+  ▼
+Audit  (results/audit.jsonl: query hash, category, decision, reason, evidence IDs, stage latencies)
+```
 
-Official product evidence (small verified snapshot) -> product/SKU-aware field retrieval -> hashed character n-gram vector fallback -> evidence-bearing prompt -> local llama.cpp GGUF streaming -> CLI.
+## Data and chunking
 
-## Key original decisions
+`ingest.py` parses the official page's Nuxt payload (`__NUXT_DATA__`), maps SKU groups by their
+explicit titles (never by column order), and merges fields that are identical across SKUs into
+`variant: ALL`. Labels not in `LABEL_MAP` are reported as `unmapped_labels` instead of being dropped.
+The reviewed snapshot (`data/official_snapshot.json`) has 20 records, 74 chunks.
 
-1. One field per SKU is the indivisible evidence unit; the field identifier is more important than an arbitrary chunk size for structured specification tables.
-2. No default GPU unless the specific SKU is present. This sacrifices some coverage to prevent mixing 5090, 5080, and 5070 Ti.
-3. A small hashed char n-gram vector index offers multilingual lexical coverage without a separate model during initial testing. It is **not a semantic embedding model**; next experiments must compare retrieval against an actual multilingual text embedding model.
-4. Deterministic abstention for unsupported FPS and adapter-mass questions is a baseline, not comprehensive answer grounding. Generation still requires independent model output tests and stronger grounding checks.
-5. The html parser rejects unrecognized dynamically rendered tables rather than exporting a misleading SKU mapping.
+`chunking.py` splits each record, never across records:
 
-## Milestone 1 limits and next actions
+| Layer | Example |
+| --- | --- |
+| Footnote split | storage → body + "The storage capacity may differ…" (kind=footnote, weight 0.5) |
+| Item split | left ports → "1 x HDMI 2.1", "1 x Type-C with Thunderbolt™5 …" |
+| Window fallback | items > 160 chars → 160-char windows, 40-char overlap |
 
-- No verified live HTML parse in sandbox due network restrictions; source snapshot manually cross-checked from public specification page.
-- No local GGUF weights or llama-cpp-python binding in sandbox; streaming source implemented, but not runtime tested.
-- No 4GB VRAM claim; actual model selection, Q4 quantization and offload plan require constrained-device measurements.
-- No full moderation; input/retrieval/generation/output guards are the next milestone.
-- No comprehensive paraphrase robustness: tiny fixture (13 cases) should be expanded to unseen questions and generated-answer factuality.
+Each chunk is prefixed with `AORUS MASTER 16 AM6H | SKU | label` so short items keep context.
+The generator always receives the complete parent record, so citations stay at record level.
+
+## Why lexical vectors instead of an embedding model
+
+The corpus is 20 short, highly technical records (model numbers, units, standards). Exact tokens
+like `Thunderbolt 5`, `240Hz`, `BZH` dominate relevance, and an extra embedding model would add
+VRAM/RAM and latency on the 4 GiB target. Cross-lingual gaps (「重量」 vs "weight") are bridged by
+`FIELD_HINTS`, which moderation shares so routable questions are never rejected as off-topic.
+Limitation: free paraphrases with no field word and no shared characters can still miss.
+
+## Streaming
+
+`stream()` releases text clause by clause (`granularity='clause'`, default; `'sentence'` also available)
+after each clause passes Output Moderation. Boundaries are `。！？；\n`, `.`+space, and for clauses `，`, `：`,
+`、`, `, `; decimal points and thousands separators are not boundaries; segments under 12 characters are
+merged, and a trailing separator is removed before checking so the truncated-ending guard is not tripped. A clause whose numbers all come from one routed record is judged as if cited (same conservative
+repair rule as `ask()`) but shown without an extra tag; if the model never cites, one citation is appended
+at the end. Numbers spanning several records are held until a citation arrives. A shown clause cannot be
+retracted, so a later failure stops llama.cpp generation and appends a short notice.
+`ask()` keeps the fully buffered path for evaluation scripts.
+
+Why clauses: on the RTX 3060, Qwen3-1.7B answered 「螢幕有哪些特色」 in one ~200-character sentence listing
+features with `、`. Sentence-level release was no faster than buffering. Clause-level release showed the
+first checked text after **320 ms** vs **916 ms** fully buffered (10 runs each, AC power); raw unchecked
+streaming is 26 ms.

@@ -1,8 +1,10 @@
-"""Paired first-user-visible-byte benchmark for buffered-safe vs unmoderated output.
+"""First-user-visible-text benchmark: raw vs clause-guarded vs fully buffered output.
 
-Baseline is an UNSAFE diagnostic comparator, never a production mode.
-Moderation intentionally buffers the complete answer; it does NOT stream safe tokens
-in real time. Results measure wall-clock time to first nonempty visible text chunk.
+Modes:
+- baseline: raw llama.cpp stream, no output moderation (UNSAFE diagnostic comparator).
+- moderated: production path, ``ModeratedRAG.stream()``; each clause is reviewed before release.
+- buffered: previous design, the entire answer is reviewed before the first byte.
+Results measure wall-clock time to first nonempty visible text chunk.
 """
 from __future__ import annotations
 
@@ -56,7 +58,7 @@ def validate_generation_case(question, finder, moderator, top_k=4):
     return safe, dropped
 
 
-def summarize(samples, modes=('baseline', 'moderated')):
+def summarize(samples, modes=('baseline', 'moderated', 'buffered')):
     """Report successful safe-answer TTFT separately from refusal outcomes."""
     out = {}
     for mode in modes:
@@ -81,6 +83,9 @@ def summarize(samples, modes=('baseline', 'moderated')):
     out['moderated_refusal_rate'] = round(1 - out['moderated']['success_rate'], 4) if out['moderated']['success_rate'] is not None else None
     out['status'] = ('has_successful_safe_answers' if m is not None else 'no_successful_safe_answers')
     return out
+
+
+MODES = ('baseline', 'moderated', 'buffered')
 
 
 def main():
@@ -110,21 +115,21 @@ def main():
         if mode == 'baseline':
             factory = lambda: llm.stream(args.question, hits)
         else:
+            stream = guarded.stream if mode == 'moderated' else guarded.stream_buffered
             def guarded_stream():
-                result = guarded.ask(args.question, top_k=args.top_k)
+                yield from stream(args.question, top_k=args.top_k)
+                result = guarded.last_result
                 meta.update(action=result.action, reason=result.reason,
                             answer_source=result.answer_source,
                             citation_repair_status=result.citation_repair_status)
                 if result.numeric_diagnostics is not None:
                     meta['numeric_diagnostics'] = result.numeric_diagnostics
-                for offset in range(0, len(result.answer), 24):
-                    yield result.answer[offset:offset + 24]
             factory = guarded_stream
         run = measure_visible_stream(factory)
         if not run['answer']:
             raise RuntimeError(f'Empty output: {mode}')
-        meta['success'] = not (mode == 'moderated' and
-            (meta.get('action') != 'ALLOW' or meta.get('answer_source') == 'output_fallback'))
+        meta['success'] = not (mode != 'baseline' and
+            (meta.get('action') != 'ALLOW' or meta.get('answer_source') in ('output_fallback', 'llm_stream_truncated')))
         # A fallback is visible text, but NEVER a successful safe-answer TTFT.
         # Store its refusal reason and latency under a different field.
         if not meta['success']:
@@ -134,12 +139,12 @@ def main():
 
     # Warmups excluded; alternate order to reduce drift bias.
     for i in range(args.warmup):
-        for mode in (('baseline', 'moderated') if i % 2 == 0 else ('moderated', 'baseline')):
+        for mode in MODES[i % 3:] + MODES[:i % 3]:
             run_mode(mode)
 
     samples = []
     for i in range(args.repeat):
-        for mode in (('baseline', 'moderated') if i % 2 == 0 else ('moderated', 'baseline')):
+        for mode in MODES[i % 3:] + MODES[:i % 3]:   # rotate order to reduce drift bias
             run, meta = run_mode(mode)
             samples.append({
                 'repeat': i,
@@ -154,7 +159,8 @@ def main():
         'methodology': {
             'visible_ttft': 'Monotonic wall-clock from starting iterator consumption to first nonempty user-visible text chunk.',
             'baseline': 'Raw, unmoderated llama.cpp streaming on same retrieved hits; unsafe diagnostic comparator only.',
-            'moderated': 'Entire generated answer is buffered, checked and reviewed before first yield. Refusals are recorded separately, excluded from successful safe-answer TTFT; not true real-time safe-token streaming.',
+            'moderated': 'Clause-level guarded streaming: each clause passes Output Moderation before release. Refusals/truncations are recorded separately and excluded from successful safe-answer TTFT.',
+            'buffered': 'Previous design: the entire answer is reviewed before the first yield.',
             'comparison_limitations': 'Different output lengths and generation paths; success-only averages may reflect unequal sample populations when moderated refusals occur. Report refusal rate. Baseline bypasses moderation and is unsafe; this is not engine-reported TTFT.',
             'warmup_runs_excluded': args.warmup,
             'privacy': 'Question is in config; answers are not stored, only character count and truncated SHA256. Avoid putting private prompts in --question.',

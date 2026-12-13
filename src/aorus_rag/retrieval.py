@@ -1,7 +1,9 @@
-"""Simple original retrieval: explicit slots + independent hashed char-ngram vector index.
+"""Retrieval: field routing + hashed char-ngram TF-IDF vector index over chunks.
 
-The lexical vector baseline avoids a heavyweight embedding runtime in the first milestone.
-It is a true vector similarity index, but NOT a trained multilingual semantic encoder.
+Records are split by ``chunking.chunk_records``; chunk scores are max-pooled back
+to their parent record (small-to-big), so the generator always sees whole records.
+The vector index is a real cosine-similarity index, but a lexical one, NOT a trained
+multilingual semantic encoder; FIELD_HINTS bridges Chinese/English field names.
 """
 from __future__ import annotations
 from dataclasses import dataclass
@@ -11,6 +13,7 @@ import re
 import unicodedata
 import numpy as np
 from .data import Evidence
+from .chunking import Chunk, chunk_records
 
 FIELD_HINTS = {
  "cpu": ["cpu", "processor", "處理器", "中央處理器", "核心"],
@@ -20,12 +23,17 @@ FIELD_HINTS = {
  "storage": ["ssd", "storage", "儲存", "硬碟", "m.2", "pcie"],
  "ports_left": ["左邊", "左側", "left"],
  "ports_right": ["右邊", "右側", "right"],
- "battery": ["battery", "電池", "wh"],
+ "battery": ["battery", "電池", "續航", "wh"],
  "adapter": ["adapter", "brick", "charger", "充電器", "變壓器", "電源供應器"],
- "weight": ["weight", "重量", "多重", "kg"],
+ "weight": ["weight", "重量", "多重", "幾公斤", "heavy", "weigh", "kg"],
  "dimension": ["dimension", "尺寸", "長寬", "長寬高", "長度", "厚度", "機身大小"],
  "wireless": ["wifi", "wi-fi", "bluetooth", "藍牙", "網路", "lan"],
- "camera": ["webcam", "camera", "視訊", "鏡頭"],
+ "camera": ["webcam", "camera", "視訊", "鏡頭", "windows hello", "人臉"],
+ "os": ["作業系統", "operating system", "windows 11", "win11", "windows 版本"],
+ "keyboard": ["鍵盤", "keyboard", "背光", "backlit", "rgb", "鍵程", "key-travel", "n-key"],
+ "audio": ["音效", "喇叭", "揚聲器", "speaker", "audio", "dolby atmos", "杜比全景聲", "麥克風", "microphone"],
+ "security": ["安全", "security", "tpm", "ptt", "fingerprint", "指紋"],
+ "color": ["顏色", "color", "colour", "配色"],
 }
 
 
@@ -67,6 +75,7 @@ def route_fields(query: str) -> list[str]:
 class Hit:
     doc: Evidence
     score: float
+    chunk_id: str = ""   # best-matching chunk of this record (for audit/eval)
 
 
 class VectorSearch:
@@ -100,16 +109,39 @@ class VectorSearch:
         return self.matrix @ self._vec(freq)
 
 
+class _ChunkText:
+    """Adapter so VectorSearch can index chunks by their contextual text."""
+    def __init__(self, chunk: Chunk):
+        self.text = chunk.text
+
+
+FOOTNOTE_WEIGHT = 0.5  # a disclaimer match should never outrank the spec body
+
+
 class Retriever:
     def __init__(self, docs: list[Evidence]):
         self.docs = docs
-        self.index = VectorSearch(docs)
+        self.chunks = chunk_records(docs)
+        self.index = VectorSearch([_ChunkText(c) for c in self.chunks])
+        self._pos = {d.eid: i for i, d in enumerate(docs)}
+
+    def record_scores(self, query: str) -> tuple[np.ndarray, list[str]]:
+        """Max-pool chunk similarities to one score per parent record."""
+        sims = self.index.scores(query)
+        best = np.zeros(len(self.docs), dtype=np.float32)
+        best_cid = [""] * len(self.docs)
+        for chunk, sim in zip(self.chunks, sims):
+            sim = float(sim) * (FOOTNOTE_WEIGHT if chunk.kind == "footnote" else 1.0)
+            i = self._pos[chunk.parent.eid]
+            if sim > best[i]:
+                best[i], best_cid[i] = sim, chunk.cid
+        return best, best_cid
 
     def search(self, query: str, top_k: int = 4) -> list[Hit]:
         variant = active_variant(query)
         fields = set(route_fields(query))
         candidates = []
-        sims = self.index.scores(query)
+        sims, cids = self.record_scores(query)
         for i, doc in enumerate(self.docs):
             if doc.variant != "ALL" and (variant is None or doc.variant != variant):
                 continue  # default: never guess a SKU or mix graphics configurations
@@ -118,7 +150,7 @@ class Retriever:
                 score += 1.0  # field routing overrides fuzzy vector near-matches
             if variant and doc.variant == variant:
                 score += 0.12
-            candidates.append(Hit(doc, score))
+            candidates.append(Hit(doc, score, cids[i]))
         if fields:
             routed = [hit for hit in candidates if hit.doc.field in fields]
             if routed:

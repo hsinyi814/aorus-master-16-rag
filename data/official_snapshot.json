@@ -2,7 +2,7 @@
   "source_url": "https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/sp",
   "source_label": "GIGABYTE Taiwan / AORUS MASTER 16 AM6H / Product Specifications",
   "captured_on": "2026-12-11",
-  "note": "Prepared from saved official Nuxt HTML and audit; manually review before activation. Original SPEC ID order preserved.",
+  "note": "Prepared from saved official Nuxt HTML and audit; manually review before activation. Original SPEC ID order preserved. SPEC-017..020 (OS, keyboard, audio, security) added 2026-12-13 from the same official page; append-only so earlier SPEC IDs are unchanged.",
   "records": [
     {
       "variant": "ALL",
@@ -99,6 +99,30 @@
       "field": "color",
       "label": "顏色",
       "value": "Dark Tide"
+    },
+    {
+      "variant": "ALL",
+      "field": "os",
+      "label": "作業系統 OS",
+      "value": "Windows 11 Pro (GIGABYTE recommends Windows 11 Pro for business.) Windows 11 Home UEFI Shell OS"
+    },
+    {
+      "variant": "ALL",
+      "field": "keyboard",
+      "label": "鍵盤種類 keyboard",
+      "value": "3-zone RGB Backlit Keyboard, Up to 1.7mm Key-travel (Support N-Key)"
+    },
+    {
+      "variant": "ALL",
+      "field": "audio",
+      "label": "音效 audio",
+      "value": "4x 2W speakers Microphone Dolby Atmos® Smart Amp Technology"
+    },
+    {
+      "variant": "ALL",
+      "field": "security",
+      "label": "安全裝置 security",
+      "value": "Firmware-based TPM, supports Intel® Platform Trust Technology (Intel® PTT)"
     }
   ],
   "review_status": "pending_manual_approval",

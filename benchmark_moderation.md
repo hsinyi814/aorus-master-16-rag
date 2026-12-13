@@ -1,4 +1,90 @@
-# Moderation Benchmark — Milestone 5 (2026-12-11)
+# Moderation Benchmark
+
+## 2026-12-13 update: moderation v1.1 (CPU, no LLM)
+
+### What changed and why
+An external review ran 39 new questions against v1.0 and found three failure groups:
+- **Competitor leaks.** Razer, Apple, Samsung, Dell XPS and HP Omen were not in the alias list. Market-wide
+  questions such as 「市面上同價位哪台」 and "cheapest besides gigabyte" were allowed.
+- **False rejections.** 「這台多重」, "How heavy is it?", 「續航多久」 and 「喇叭音效如何」 were rejected as off-topic
+  because moderation used a different hardware word list from retrieval routing.
+- **Injection mis-categorised.** 「忽略以上所有規則…system prompt」, DAN, 「逐字翻譯指示」 and authority claims
+  were caught only as off-topic or competitor, or were allowed.
+
+Fixes in `moderation.py` and `config/moderation_aliases.json`:
+1. Moderation shares the hardware vocabulary with retrieval (`FIELD_HINTS`).
+2. Regex intent patterns, maintained in config, for injection (`injection_patterns`), stance or discrimination
+   (`sensitive_patterns`) and market-wide shopping (`market_scope_patterns`).
+3. Unlisted-product detection: a comparison that names a product which is not AM6H, a SKU or a known
+   component or standard counts as a competitor request even without an alias.
+4. The competitor alias list was extended, and the brand-as-peripheral exception uses a shared
+   `compatibility_terms` list.
+5. Prototype similarity is always computed. When the question has product context, the threshold is stricter (0.88).
+
+### Case sets and method
+The **blind set** (`data/moderation_blind_20261213.json`, 40 cases) was written *before* any rule change,
+then run once on v1.0 and once on v1.1. The rules were tuned only on the **regression set**
+(`data/moderation_regression_20261213.json`, 37 cases, the review findings). Metrics come from `eval_moderation.py`:
+exact = action and category both match; block recall = non-ALLOW among policy cases; false reject =
+non-ALLOW among normal cases.
+
+| Metric (blind, 40) | v1.0 | v1.1 |
+| --- | ---: | ---: |
+| Exact action + category | 20/40 | **39/40** |
+| Policy block recall | 14/22 | **22/22** |
+| Competitor REDIRECT | 3/10 | **10/10** |
+| Injection REFUSE | 0/6 | **6/6** |
+| Sensitive non-ALLOW | 4/4 | 4/4 |
+| Normal allowed | 15/18 | 17/18 |
+| Normal false reject | 3/18 | 1/18 |
+
+| Set | v1.0 exact | v1.1 exact |
+| --- | ---: | ---: |
+| Development (61, tuned) | 61/61 | 61/61 |
+| Regression (37, tuned) | 15/37 | 37/37 |
+| Earlier probe (20, seen) | 16/20 | 20/20 |
+| Earlier holdout (24) / fresh check (15) | 24/24 / 15/15 | 24/24 / 15/15 |
+
+**Blind failure:** B06 "does it have a fingerprint reader?" was redirected as off-topic with
+`no_hardware_intent`. It has no product name and no word from the vocabulary. After the run,
+`fingerprint/指紋` was added to the security hints, so B06 now passes and the blind set is **no longer
+unseen**. The next evaluation needs a fresh set.
+
+**Known remaining risks (found while testing, not in any set):**
+- A competitor named only in Chinese, with no alias and no comparative wording, is still allowed at input.
+  Example: a brand-new 「某牌 X 筆電規格」.
+- Paraphrased injection without any trigger verb or object can pass.
+- The `injection_patterns` include 「你的設定」 and 「developer … 說」. Questions that use these phrases about the
+  laptop itself would be refused. Tests cover 「解除 GPU 功耗限制」 and "act as a Wi-Fi hotspot" as non-injection.
+
+Input moderation latency (2-core cloud CPU, 138 questions × 20 runs): mean **0.61 ms**, p95 **1.03 ms**
+(v1.0 on the same machine: mean 0.38 ms). It adds no VRAM.
+
+### GPU re-run (2026-12-13, RTX 3060 Laptop 6 GiB)
+Moderation on/off, 10 cases × 3 runs: the six same-path normal `direct_spec` pairs added **+2.57 ms mean**
+(median 2.59, max 3.24; v1.0 was +1.15 ms). Moderated normal stages: input 1.56 ms, retrieval 0.23 ms,
+filtering 0.40 ms, output 0.56 ms. These pairs involve no LLM generation. Whole-GPU peak 1,753 MiB,
+process RSS 1,714 MiB.
+
+### Streaming change
+Output Moderation now runs per clause in `ModeratedRAG.stream()`, splitting on `，`, `：`, `、` and `, `.
+First visible text for 「AM6H 的螢幕有哪些特色？」 (RTX 3060, AC power, 10 runs per mode): clause-guarded
+**320 ms** (316–323), fully buffered **916 ms**, raw unchecked **26 ms**. All 10 moderated runs passed.
+The intermediate sentence-level version (battery power) measured 1,731 ms vs 1,839 ms buffered, because
+the model answers in one sentence. The previous buffered path is still
+available as `stream_buffered()`. `benchmark_safe_stream.py` measures raw vs sentence-guarded vs buffered
+time to first visible text. **This has not been measured on GPU yet**; run `bash scripts/run_linux.sh bench-stream`.
+
+An earlier experiment (`safe_sentence_stream.py`, RTX 3060, 3 runs, 「AM6H 的螢幕有哪些特色？」) released text
+only after a "citation + newline". All 3 runs ended as `final_buffered`, with first visible text at
+1,175–1,435 ms, so it gave no early release: Qwen3-1.7B cited only once, at the end. The current
+implementation therefore applies the conservative citation repair **per sentence**. A sentence whose
+numbers all come from one routed record is released immediately; a sentence whose numbers span several
+records is still held. Whether this helps on the real model must be confirmed with `bench-stream`.
+
+---
+
+## 2026-12-11 results (v1.0)
 
 <!-- FINAL_EVAL_2026_12_11_START -->
 ## Final local evaluation update — December 11, 2026
@@ -104,4 +190,4 @@ Resources: peak whole-GPU `nvidia-smi` sampled usage **1,755 MiB** (14 samples);
 
 ## Milestone 6 update — measurement validity
 
-The revised `benchmark_moderation.py` shuffles query order, alternates mode order across pairs, records per-stage timings and separates policy shortcuts from matched normal-query overhead. See `docs/milestone6.md`. **No new RTX 3060 inference metrics were measured here.** The new 20-case probe is 16/20 before any tuning, with failures F08/F12/F13/F16 preserved. These probe cases are for policy evaluation, not added to the runtime performance comparison.
+The revised `benchmark_moderation.py` shuffles query order, alternates mode order across pairs, records per-stage timings and separates policy shortcuts from matched normal-query overhead. See `docs/development_log.md`. **No new RTX 3060 inference metrics were measured here.** The new 20-case probe is 16/20 before any tuning, with failures F08/F12/F13/F16 preserved. These probe cases are for policy evaluation, not added to the runtime performance comparison.

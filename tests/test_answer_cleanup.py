@@ -1,4 +1,4 @@
-"""Milestone 11 regressions based on the user-observed GPU evaluation."""
+"""Answer cleanup regressions based on the user-observed GPU evaluation."""
 from pathlib import Path
 
 from aorus_rag.data import load_evidence

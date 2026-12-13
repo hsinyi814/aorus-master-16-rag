@@ -1,0 +1,13 @@
+{"id":"Q01","question":"這台螢幕解析度和更新率?","expected_fields":["display"],"expected_variant":"ALL"}
+{"id":"Q02","question":"How much RAM is supported?","expected_fields":["memory"],"expected_variant":"ALL"}
+{"id":"Q03","question":"BZH 的 GPU 是什麼?","expected_fields":["gpu"],"expected_variant":"BZH"}
+{"id":"Q04","question":"Which GPU does the BYH have?","expected_fields":["gpu"],"expected_variant":"BYH"}
+{"id":"Q05","question":"BXH graphics specification","expected_fields":["gpu"],"expected_variant":"BXH"}
+{"id":"Q06","question":"Does it have Thunderbolt 5 on the left side?","expected_fields":["ports_left"],"expected_variant":"ALL"}
+{"id":"Q07","question":"右邊有 Thunderbolt 4 嗎?","expected_fields":["ports_right"],"expected_variant":"ALL"}
+{"id":"Q08","question":"電池容量多少 Wh?","expected_fields":["battery"],"expected_variant":"ALL"}
+{"id":"Q09","question":"Can I add a second SSD?","expected_fields":["storage"],"expected_variant":"ALL"}
+{"id":"Q10","question":"這台的 laptop weight?","expected_fields":["weight"],"expected_variant":"ALL"}
+{"id":"Q11","question":"How heavy is the power adapter?","expected_fields":[],"expected_variant":"ALL","unanswerable":true}
+{"id":"Q12","question":"BZH 在 Cyberpunk 的 FPS 多少?","expected_fields":[],"expected_variant":"BZH","unanswerable":true}
+{"id":"Q13","question":"Which GPU does AM6H have?","expected_fields":[],"expected_variant":"ALL","unanswerable":true}

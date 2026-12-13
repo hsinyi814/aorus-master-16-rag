@@ -1,23 +1,28 @@
-# Local offline test log — 2026-12-11
+# Test report — 2026-12-13
 
-Runtime: sandbox CPU, Python 3; libraries available for NumPy, BeautifulSoup, pytest. CLI local GGUF generation **not executed** because no GGUF model or llama-cpp-python binding is installed in this environment.
-
-Commands that actually ran:
+Environment: Linux, 2-core cloud CPU, Python 3.12, `uv sync --group dev --no-install-package llama-cpp-python`
+(no GPU and no model, so generation is covered by scripted fake generators).
 
 ```text
-PYTHONPATH=src pytest -q
-7 passed
-python eval_retrieval.py --out results/retrieval.json
-13/13 pass (field-hit@4 + prespecified unsupported-case checks)
+uv run pytest -q                       162 passed
+bash scripts/run_linux.sh eval
+  moderation_cases                     61/61   false reject 0/20
+  moderation_regression_20261213       37/37   false reject 0/18
+  moderation_blind_20261213            40/40   (39/40 on its single blind run; see benchmark_moderation.md)
+  moderation_holdout                   24/24
+  moderation_fresh_check               15/15
+  moderation_unseen_probe              20/20
 ```
 
-The 13 questions are a development sanity-check, not a held-out benchmark. No evidence of 4GB GPU deployability, TTFT, TPS, answer correctness or content safety is claimed.
+| Test file | Covers |
+| --- | --- |
+| `test_chunking.py` | footnote / item / window splitting, no cross-record chunks, chunk→record pooling, new fields retrievable |
+| `test_guarded_stream.py` | sentence boundaries, first sentence released before generation ends, clause-level release, citation repair without extra tags, held ambiguous numbers, mid-stream stop, record echo |
+| `test_moderation_regression.py` | the 37 review-finding cases, unlisted-product detection, SKU comparisons and hardware wording not blocked |
+| `test_moderation.py` | development policy cases, retrieval filtering, output fallback, audit privacy |
+| `test_citation_repair.py`, `test_numeric_grounding.py`, `test_numeric_diagnostics.py` | numeric claims must exist in evidence; safe citation repair |
+| `test_answer_cleanup.py`, `test_display_grounding_guard.py` | raw-record echo trimming, display terminology guard |
+| `test_streaming.py`, `test_visible_ttft.py` | `<think>` suppression, first-visible-text measurement |
+| others | ingestion (Nuxt parser), direct spec answers, official snapshot promotion, benchmark reports |
 
-To reproduce with uv in an internet-enabled development machine, run `uv sync --group dev`, then `uv run pytest -q`, `uv run python eval_retrieval.py`. This project does not include `uv.lock` because dependency resolution was not possible in the offline authoring container. Generate and commit `uv.lock` after syncing on the target machine.
-
-## Milestone 2 offline verification
-
-- Tests run in the artifact environment: `PYTHONPATH=src pytest -q` -> **12 passed**.
-- New checks: split `<think>` tags, empty think block, truncated think block, normal answer stream, Markdown benchmark output.
-- User's previous CUDA console output and 1810 MiB sampled VRAM observation are not independently re-run in this environment.
-- Actual Qwen3 non-thinking behavior, Windows scripts, timed inference benchmark, and 4GB deployment remain unverified here. Run `scripts/benchmark_cuda_windows.ps1` on the target Windows machine and inspect the resulting JSON.
+Not run here: GPU generation, TTFT/TPS/VRAM, generated-answer quality. Use the GPU commands in README.

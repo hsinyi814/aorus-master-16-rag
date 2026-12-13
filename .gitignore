@@ -58,3 +58,6 @@ results/
 
 # Python package metadata
 *.egg-info/
+
+# Evaluation datasets are source files, not generated output
+!data/*.jsonl

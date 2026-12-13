@@ -1,4 +1,4 @@
-"""Milestone 14: real GPU-evaluation regressions from December 11."""
+"""Numeric grounding: real GPU-evaluation regressions from December 11."""
 from pathlib import Path
 
 from aorus_rag.citation_repair import numeric_facts, unsupported_numeric_facts

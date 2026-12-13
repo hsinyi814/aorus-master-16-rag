@@ -16,8 +16,11 @@ OFFICIAL_URL = "https://www.gigabyte.com/tw/Laptop/AORUS-MASTER-16-AM6H/sp"
 LABEL_MAP = {
  "中央處理器":"cpu", "顯示晶片":"gpu", "顯示器":"display", "記憶體":"memory", "儲存裝置":"storage",
  "電池":"battery", "變壓器":"adapter", "尺寸":"dimension", "重量":"weight", "顏色":"color",
- "通訊":"wireless", "視訊鏡頭":"camera", "連接埠":"ports"
+ "通訊":"wireless", "視訊鏡頭":"camera", "連接埠":"ports",
+ "作業系統":"os", "鍵盤種類":"keyboard", "音效":"audio", "安全裝置":"security",
 }
+# Labels seen on the page but not in LABEL_MAP are reported, never silently dropped.
+UNMAPPED: set[str] = set()
 
 
 def _nuxt_page_specs(soup: BeautifulSoup) -> list[dict]:
@@ -73,6 +76,7 @@ def _nuxt_page_specs(soup: BeautifulSoup) -> list[dict]:
                     label = resolve(spec["itemTitle"], str).strip()
                     field = LABEL_MAP.get(label)
                     if not field:
+                        UNMAPPED.add(label)
                         continue
                     raw = resolve(spec["itemContent"], str)
                     # HTML fragments contain <br> and footnote elements; normalize to text.
@@ -185,9 +189,12 @@ def main():
     else:
         html = args.html.read_text(encoding="utf-8")
     rows = parse_html(html)
-    document = {"source_url":OFFICIAL_URL,"captured_on":date.today().isoformat(),"review_required":True,"records":rows}
+    document = {"source_url":OFFICIAL_URL,"captured_on":date.today().isoformat(),"review_required":True,
+                "unmapped_labels":sorted(UNMAPPED),"records":rows}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(document, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Extracted {len(rows)} records to {args.out}; review SKU mappings manually before use")
+    if UNMAPPED:
+        print(f"WARNING: unmapped spec labels (add to LABEL_MAP): {sorted(UNMAPPED)}")
 
 if __name__ == "__main__": main()

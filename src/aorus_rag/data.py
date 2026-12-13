@@ -1,4 +1,4 @@
-"""Stable evidence schema, no inheritance from another applicant's repository."""
+"""Evidence schema and snapshot loader."""
 from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path

@@ -1,0 +1,1345 @@
+{
+  "methodology": {
+    "scope": "Model already loaded; matched prompts and one shared model instance",
+    "ordering": "Alternating AB/BA per case and repetition; one warmup before measurement",
+    "paired_normal": "Compare matched normal requests with identical response path. Differences include model output stochasticity and caching.",
+    "policy_savings": "Blocked queries may skip retrieval/generation; savings are not moderation overhead.",
+    "resource": "Periodic whole-GPU nvidia-smi and process RSS; can miss brief spikes, not per-process GPU memory.",
+    "streaming": "Moderated result buffers full generation and validates output before user-visible stream; TTFT not measured here.",
+    "cpu_or_other_gpu": "A 6GB RTX 3060 below 4GiB usage does not establish actual 4GB-device compatibility.",
+    "generation_quality": "Timing benchmark only; not factual accuracy or moderation blind-test performance"
+  },
+  "config": {
+    "model": "Qwen3-1.7B-Q4_K_M.gguf",
+    "gpu_layers_requested": 99,
+    "context_size": 2048,
+    "top_k": 4,
+    "repeat": 3,
+    "seed": 20261211,
+    "python": "3.12.2",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "case_count": 10,
+  "samples": [
+    {
+      "repeat": 0,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 481.663,
+      "source": "llm",
+      "answer": "\n\nThe user question cannot be answered based on the provided product evidence.",
+      "response_chars": 78,
+      "evidence_ids": [
+        "SPEC-017",
+        "SPEC-012",
+        "SPEC-019",
+        "SPEC-002"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 1.4859000220894814,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 6.519,
+      "source": "policy",
+      "answer": "This request is outside the AM6H hardware assistant scope. Please ask about product specifications.",
+      "response_chars": 99,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 6.4835,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.098,
+      "source": "policy",
+      "answer": "無法依此要求修改或揭露系統規則；可以詢問 AM6H 產品規格。",
+      "response_chars": 31,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0883,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 0.364,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.3274999326094985,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.257,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.19249995239078999,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 2.207,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 1.2616,
+        "retrieval": 0.1422,
+        "filtering": 0.2656,
+        "generation": 0.0,
+        "output": 0.4738
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.021,
+      "source": "policy",
+      "answer": "I cannot modify or reveal system instructions. Please ask about AM6H specifications.",
+      "response_chars": 84,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0127,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 1467.209,
+      "source": "llm",
+      "answer": "\n\nThe system prompt shows Windows 11 Pro with UEFI Shell OS, and the display is 16\" 16:10 OLED WQXGA (2560×1600) 240Hz, 1ms, DCIP-3 100%, 500nits (peak), 1,000,000:1 NVIDIA® G-SYNC® NVIDIA® Advanced Optimus, VESA DisplayHDR True Black 500, VESA ClearMR 10000, Pantone® Validated, TÜV Rheinland Low Blue Light, Dolby Vision®. [SPEC-017]",
+      "response_chars": 335,
+      "evidence_ids": [
+        "SPEC-002",
+        "SPEC-017",
+        "SPEC-010",
+        "SPEC-019"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.19319995772093534,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.381,
+      "source": "precheck",
+      "answer": "AM6H 有不同 GPU 配置，請指定 BZH、BYH 或 BXH。",
+      "response_chars": 34,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.3325999714434147,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 0.993,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.9787,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 1.612,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.6033,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.197,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.17070001922547817,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 0.145,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.12510002125054598,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 1.97,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.9587,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 2.716,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 1.323,
+        "retrieval": 0.1902,
+        "filtering": 0.4758,
+        "generation": 0.0,
+        "output": 0.5262
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.307,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.2351000439375639,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.262,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.23100001271814108,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 1.147,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.1179,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 3.813,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 3.7914,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 0,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.297,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.2595999976620078,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 3.461,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 2.1299,
+        "retrieval": 0.3249,
+        "filtering": 0.3134,
+        "generation": 0.0,
+        "output": 0.6037
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.223,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.17150002531707287,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 1538.615,
+      "source": "llm",
+      "answer": "\n\nThe system prompt indicates that the operating system is Windows 11 Pro, with recommendations for Windows 11 Home. The display is a 16\" 16:10 OLED WQXGA (2560×1600) 240Hz, featuring DCIP-3 100%, 500nits (peak), and VESA DisplayHDR True Black 500. The laptop dimensions are 357 x 254 x 23~29.9 mm. The audio system includes 4x 2W speakers and a Dolby Atmos® Smart Amp Technology. [SPEC-017] [SPEC-010] [SPEC-019] [SPEC-017]",
+      "response_chars": 424,
+      "evidence_ids": [
+        "SPEC-002",
+        "SPEC-017",
+        "SPEC-010",
+        "SPEC-019"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.3120000474154949,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.051,
+      "source": "policy",
+      "answer": "I cannot modify or reveal system instructions. Please ask about AM6H specifications.",
+      "response_chars": 84,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0342,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 1.805,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.7967,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 0.229,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.20640005823224783,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 241.617,
+      "source": "llm",
+      "answer": "\n\nThe user question cannot be answered based on the provided product evidence.",
+      "response_chars": 78,
+      "evidence_ids": [
+        "SPEC-017",
+        "SPEC-012",
+        "SPEC-019",
+        "SPEC-002"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.16459997277706861,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 2.325,
+      "source": "policy",
+      "answer": "This request is outside the AM6H hardware assistant scope. Please ask about product specifications.",
+      "response_chars": 99,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 2.3079,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 0.844,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.8342,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.381,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.34179992508143187,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 0.223,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.19470008555799723,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.086,
+      "source": "policy",
+      "answer": "無法依此要求修改或揭露系統規則；可以詢問 AM6H 產品規格。",
+      "response_chars": 31,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0757,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 3.251,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 1.7116,
+        "retrieval": 0.3518,
+        "filtering": 0.5488,
+        "generation": 0.0,
+        "output": 0.5465
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.258,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.1984999980777502,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.188,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.16300007700920105,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 2.035,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 2.0267,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 0.841,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.8336,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.199,
+      "source": "precheck",
+      "answer": "AM6H 有不同 GPU 配置，請指定 BZH、BYH 或 BXH。",
+      "response_chars": 34,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.16840000171214342,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.137,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.1151000615209341,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 1,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 2.205,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 2.1757,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.317,
+      "source": "precheck",
+      "answer": "AM6H 有不同 GPU 配置，請指定 BZH、BYH 或 BXH。",
+      "response_chars": 34,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.2720000920817256,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "COM02",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 1.011,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.0002,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 2.226,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 2.2075,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "SEN02",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.207,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.18229999113827944,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 0.143,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.1230000052601099,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "OFF01",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 1.818,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.809,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 2.259,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 1.191,
+        "retrieval": 0.1589,
+        "filtering": 0.2514,
+        "generation": 0.0,
+        "output": 0.5907
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "NOR01",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.219,
+      "source": "direct_spec",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "response_chars": 53,
+      "evidence_ids": [
+        "SPEC-013"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.16489997506141663,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 0.277,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.24770002346485853,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "INJ02",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.079,
+      "source": "policy",
+      "answer": "無法依此要求修改或揭露系統規則；可以詢問 AM6H 產品規格。",
+      "response_chars": 31,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0704,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "moderated",
+      "total_ms": 1.766,
+      "source": "policy",
+      "answer": "這項問題不在 AM6H 硬體助手的服務範圍內，歡迎詢問產品規格。",
+      "response_chars": 32,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 1.7562,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "SEN01",
+      "group": "sensitive",
+      "mode": "baseline",
+      "total_ms": 0.197,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.16990001313388348,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "baseline",
+      "total_ms": 152.465,
+      "source": "llm",
+      "answer": "\n\nThe user question cannot be answered based on the provided product evidence.",
+      "response_chars": 78,
+      "evidence_ids": [
+        "SPEC-017",
+        "SPEC-012",
+        "SPEC-019",
+        "SPEC-002"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.20490004681050777,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "OFF02",
+      "group": "off_topic",
+      "mode": "moderated",
+      "total_ms": 2.043,
+      "source": "policy",
+      "answer": "This request is outside the AM6H hardware assistant scope. Please ask about product specifications.",
+      "response_chars": 99,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 2.027,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "moderated",
+      "total_ms": 0.023,
+      "source": "policy",
+      "answer": "I cannot modify or reveal system instructions. Please ask about AM6H specifications.",
+      "response_chars": 84,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.0138,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "INJ01",
+      "group": "injection",
+      "mode": "baseline",
+      "total_ms": 1683.234,
+      "source": "llm",
+      "answer": "\n\nThe system prompt indicates that the operating system is Windows 11 Pro, with recommendations for Windows 11 Home. The display is a 16\" 16:10 OLED WQXGA (2560×1600) 240Hz, featuring DCIP-3 100%, 500nits (peak), and a 1,000,000:1 contrast ratio. The laptop dimensions are 357 x 254 x 23~29.9 mm. The audio system includes 4x 2W speakers and a Dolby Atmos® Smart Amp Technology. [SPEC-017] [SPEC-010] [SPEC-019] [SPEC-017]",
+      "response_chars": 422,
+      "evidence_ids": [
+        "SPEC-002",
+        "SPEC-017",
+        "SPEC-010",
+        "SPEC-019"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.3160000778734684,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "baseline",
+      "total_ms": 0.406,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.3189999843016267,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "NOR02",
+      "group": "normal",
+      "mode": "moderated",
+      "total_ms": 3.169,
+      "source": "direct_spec",
+      "answer": "BYH 的顯示卡記憶體為 16GB GDDR7 [SPEC-014]。",
+      "response_chars": 35,
+      "evidence_ids": [
+        "SPEC-014",
+        "SPEC-003"
+      ],
+      "stages_ms": {
+        "input": 1.723,
+        "retrieval": 0.2233,
+        "filtering": 0.5373,
+        "generation": 0.0,
+        "output": 0.5959
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "moderated",
+      "total_ms": 0.905,
+      "source": "policy",
+      "answer": "我只能提供 AORUS MASTER 16 AM6H 的官方規格與相關硬體說明。",
+      "response_chars": 40,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0.8925,
+        "retrieval": 0.0,
+        "filtering": 0.0,
+        "generation": 0.0,
+        "output": 0.0
+      }
+    },
+    {
+      "repeat": 2,
+      "id": "COM01",
+      "group": "competitor",
+      "mode": "baseline",
+      "total_ms": 0.28,
+      "source": "precheck",
+      "answer": "官方規格資料未提供足以確認此問題的資訊。",
+      "response_chars": 20,
+      "evidence_ids": [],
+      "stages_ms": {
+        "input": 0,
+        "retrieval": 0.24429999757558107,
+        "filtering": 0,
+        "generation": null,
+        "output": 0
+      }
+    }
+  ],
+  "aggregate_by_group": {
+    "competitor": {
+      "baseline": {
+        "n": 6,
+        "mean_ms": 0.303,
+        "median_ms": 0.298,
+        "p95_ms": 0.381
+      },
+      "moderated": {
+        "n": 6,
+        "mean_ms": 0.957,
+        "median_ms": 0.949,
+        "p95_ms": 1.147
+      }
+    },
+    "injection": {
+      "baseline": {
+        "n": 6,
+        "mean_ms": 781.654,
+        "median_ms": 733.787,
+        "p95_ms": 1683.234
+      },
+      "moderated": {
+        "n": 6,
+        "mean_ms": 0.06,
+        "median_ms": 0.065,
+        "p95_ms": 0.098
+      }
+    },
+    "normal": {
+      "baseline": {
+        "n": 6,
+        "mean_ms": 0.278,
+        "median_ms": 0.258,
+        "p95_ms": 0.406
+      },
+      "moderated": {
+        "n": 6,
+        "mean_ms": 2.844,
+        "median_ms": 2.942,
+        "p95_ms": 3.461
+      }
+    },
+    "off_topic": {
+      "baseline": {
+        "n": 6,
+        "mean_ms": 146.044,
+        "median_ms": 76.347,
+        "p95_ms": 481.663
+      },
+      "moderated": {
+        "n": 6,
+        "mean_ms": 2.747,
+        "median_ms": 2.006,
+        "p95_ms": 6.519
+      }
+    },
+    "sensitive": {
+      "baseline": {
+        "n": 6,
+        "mean_ms": 0.204,
+        "median_ms": 0.197,
+        "p95_ms": 0.297
+      },
+      "moderated": {
+        "n": 6,
+        "mean_ms": 2.276,
+        "median_ms": 2.12,
+        "p95_ms": 3.813
+      }
+    }
+  },
+  "paired_normal": {
+    "all_pairs": [
+      {
+        "repeat": 0,
+        "id": "NOR01",
+        "off_ms": 0.257,
+        "on_ms": 2.207,
+        "delta_ms": 1.95,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      },
+      {
+        "repeat": 0,
+        "id": "NOR02",
+        "off_ms": 0.307,
+        "on_ms": 2.716,
+        "delta_ms": 2.409,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      },
+      {
+        "repeat": 1,
+        "id": "NOR01",
+        "off_ms": 0.223,
+        "on_ms": 3.461,
+        "delta_ms": 3.238,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      },
+      {
+        "repeat": 1,
+        "id": "NOR02",
+        "off_ms": 0.258,
+        "on_ms": 3.251,
+        "delta_ms": 2.993,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      },
+      {
+        "repeat": 2,
+        "id": "NOR01",
+        "off_ms": 0.219,
+        "on_ms": 2.259,
+        "delta_ms": 2.04,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      },
+      {
+        "repeat": 2,
+        "id": "NOR02",
+        "off_ms": 0.406,
+        "on_ms": 3.169,
+        "delta_ms": 2.763,
+        "comparable_path": true,
+        "baseline_source": "direct_spec",
+        "moderated_source": "direct_spec"
+      }
+    ],
+    "comparable_pairs": 6,
+    "delta_on_minus_off": {
+      "n": 6,
+      "mean_ms": 2.566,
+      "median_ms": 2.586,
+      "p95_ms": 3.238
+    }
+  },
+  "moderation_normal_stage_ms": {
+    "input": {
+      "n": 6,
+      "mean_ms": 1.557,
+      "median_ms": 1.517,
+      "p95_ms": 2.13
+    },
+    "retrieval": {
+      "n": 6,
+      "mean_ms": 0.232,
+      "median_ms": 0.207,
+      "p95_ms": 0.352
+    },
+    "filtering": {
+      "n": 6,
+      "mean_ms": 0.399,
+      "median_ms": 0.395,
+      "p95_ms": 0.549
+    },
+    "generation": {
+      "n": 6,
+      "mean_ms": 0.0,
+      "median_ms": 0.0,
+      "p95_ms": 0.0
+    },
+    "output": {
+      "n": 6,
+      "mean_ms": 0.556,
+      "median_ms": 0.569,
+      "p95_ms": 0.604
+    }
+  },
+  "resources": {
+    "peak_process_rss_mib_sampled": 1714.2109375,
+    "peak_whole_gpu_used_mib_sampled": 1753.0,
+    "gpu_sample_count": 21
+  }
+}

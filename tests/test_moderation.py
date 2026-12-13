@@ -84,6 +84,6 @@ def test_untrusted_generation_falls_back_before_stream():
         def stream(self,*args,**kwargs):
             yield 'MSI Raider specs [SPEC-001]'
     pipe=ModeratedRAG(Retriever(load_evidence(ROOT/'data/official_snapshot.json')),generator=BadGenerator())
-    out=''.join(pipe.stream('AM6H 的 CPU 是什麼？',chunk_size=4))
+    out=''.join(pipe.stream('AM6H 的 CPU 是什麼？'))
     assert 'MSI Raider' not in out
     assert '無法' in out

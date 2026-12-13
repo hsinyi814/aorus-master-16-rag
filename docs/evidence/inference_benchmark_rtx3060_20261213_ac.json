@@ -1,0 +1,227 @@
+{
+  "methodology": {
+    "ttft": "generation-call start to first VISIBLE emitted text; excludes retrieval and model loading",
+    "tps": "(estimated visible answer tokens - 1) / time from first visible text to stream end; approximate, not engine token telemetry",
+    "gpu_memory": "maximum nvidia-smi whole-GPU memory.used during periodic sampling; may miss spikes and includes other processes",
+    "ram": "peak Python process resident set size (RSS) sampled periodically, not total system RAM",
+    "model_load": "separately measured wall time; may be affected by disk cache",
+    "direct_spec": "deterministic evidence answer; no LLM generation; TTFT and TPS not applicable",
+    "not_4gb_proof": "results on a 6GB GPU do NOT establish deployment on an actual 4GB GPU"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.2",
+    "model_filename": "Qwen3-1.7B-Q4_K_M.gguf",
+    "model_sha256": "d2387ca2dbfee2ffabce7120d3770dadca0b293052bc2f0e138fdc940d9bc7b5",
+    "gpu_layers_requested": 99,
+    "context_size": 2048,
+    "top_k": 4,
+    "warmup_runs": 1,
+    "repeats": 3,
+    "resource_sample_interval_s": 0.2,
+    "gpu_query_available": true
+  },
+  "model_load_ms": 1454.29,
+  "resource": {
+    "peak_process_rss_mib_sampled": 1721.02734375,
+    "peak_whole_gpu_used_mib_sampled": 1751.0,
+    "gpu_sample_count": 14
+  },
+  "samples": [
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.31610007863491774,
+      "ttft_ms": null,
+      "response_ms": 1.2344000861048698,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB of DDR5 memory, with 2x SO-DIMM sockets for expansion. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.34719996619969606,
+      "ttft_ms": 54.77500008419156,
+      "response_ms": 340.21840000059456,
+      "visible_tokens_estimate": 43,
+      "visible_tps_estimate": 147.3431917940308,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH configuration includes a NVIDIA® GeForce RTX™ 5080 Laptop GPU with 16GB GDDR7 memory. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.27680001221597195,
+      "ttft_ms": 56.82249995879829,
+      "response_ms": 318.0449999636039,
+      "visible_tokens_estimate": 39,
+      "visible_tps_estimate": 145.65682025846857,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "右側配備 Thunderbolt 4 [SPEC-006]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.24019996635615826,
+      "ttft_ms": null,
+      "response_ms": 0.40300004184246063,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "The official specifications do not provide enough information to answer this question.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.18459989223629236,
+      "ttft_ms": null,
+      "response_ms": 0.2074999501928687,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    },
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.10679999832063913,
+      "ttft_ms": null,
+      "response_ms": 0.14589994680136442,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB of DDR5 memory, with 2x SO-DIMM sockets for expansion. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.16960001084953547,
+      "ttft_ms": 49.90900005213916,
+      "response_ms": 335.9257000265643,
+      "visible_tokens_estimate": 43,
+      "visible_tps_estimate": 146.94665837595764,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH configuration includes a NVIDIA® GeForce RTX™ 5080 Laptop GPU with 16GB GDDR7 memory. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.2620000159367919,
+      "ttft_ms": 60.99879997782409,
+      "response_ms": 331.4906000159681,
+      "visible_tokens_estimate": 39,
+      "visible_tps_estimate": 140.64307191508803,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "右側配備 Thunderbolt 4 [SPEC-006]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.2437999937683344,
+      "ttft_ms": null,
+      "response_ms": 0.2972999354824424,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "The official specifications do not provide enough information to answer this question.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.16529997810721397,
+      "ttft_ms": null,
+      "response_ms": 0.18830003682523966,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    },
+    {
+      "question": "BZH 的 GPU 是什麼？",
+      "answer": "BZH 採用 NVIDIA GeForce RTX 5090 Laptop GPU [SPEC-013]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.13069994747638702,
+      "ttft_ms": null,
+      "response_ms": 0.17170002683997154,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-013"
+      ]
+    },
+    {
+      "question": "How much memory does the AORUS MASTER 16 AM6H support?",
+      "answer": "\n\nThe AORUS MASTER 16 AM6H supports up to 64GB DDR5 5600MHz memory, configured in two sockets for expansion. [SPEC-003]",
+      "status": "generated",
+      "retrieval_ms": 0.18429988995194435,
+      "ttft_ms": 50.60710001271218,
+      "response_ms": 350.6203999277204,
+      "visible_tokens_estimate": 43,
+      "visible_tps_estimate": 140.0941432526457,
+      "evidence_ids": [
+        "SPEC-003"
+      ]
+    },
+    {
+      "question": "Does BYH have an RTX 5080 laptop GPU?",
+      "answer": "\n\nYes, the BYH configuration includes a NVIDIA® GeForce RTX™ 5080 Laptop GPU with 16GB GDDR7 memory. [SPEC-014]",
+      "status": "generated",
+      "retrieval_ms": 0.32350001856684685,
+      "ttft_ms": 58.89480002224445,
+      "response_ms": 320.6343000056222,
+      "visible_tokens_estimate": 39,
+      "visible_tps_estimate": 145.39844527994038,
+      "evidence_ids": [
+        "SPEC-014"
+      ]
+    },
+    {
+      "question": "右側有 Thunderbolt 4 嗎？",
+      "answer": "右側配備 Thunderbolt 4 [SPEC-006]。",
+      "status": "direct_spec",
+      "retrieval_ms": 0.22759998682886362,
+      "ttft_ms": null,
+      "response_ms": 0.2736999886110425,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-006"
+      ]
+    },
+    {
+      "question": "How much does the power adapter weigh?",
+      "answer": "The official specifications do not provide enough information to answer this question.",
+      "status": "precheck_refusal",
+      "retrieval_ms": 0.15009997878223658,
+      "ttft_ms": null,
+      "response_ms": 0.17010001465678215,
+      "visible_tokens_estimate": 0,
+      "visible_tps_estimate": null,
+      "evidence_ids": [
+        "SPEC-008"
+      ]
+    }
+  ]
+}

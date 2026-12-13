@@ -19,7 +19,13 @@ From root: (1) verify `models/Qwen3-1.7B-Q4_K_M.gguf` exists; (2) `scripts/setup
 .\scripts\benchmark_moderation_cuda_windows.ps1 -Repeat 3
 ```
 
-On a Linux/CPU authoring environment without editable installation, run `PYTHONPATH=src python eval_answer.py` instead of bare Python; tests use `pytest.ini_options.pythonpath=["src"]`. This does not change production setup.
+## Linux / Colab
+
+`scripts/run_linux.sh` wraps the same commands with `uv` (see `setup`, `test`, `eval`, `model`, `ask`,
+`answers`, `bench`, `bench-stream`, `bench-mod`). `setup cuda` builds `llama-cpp-python==0.3.37` with
+`-DGGML_CUDA=on`; afterwards use `uv run --no-sync` (the script does) so a resync does not reinstall the
+CPU wheel. `notebooks/colab_reproduce.ipynb` runs everything on a Colab T4. Tests use
+`pythonpath = ["src", "."]`, so `uv run pytest` also imports the root-level eval/benchmark scripts.
 
 ## Methodology boundaries
 
@@ -29,7 +35,7 @@ On a Linux/CPU authoring environment without editable installation, run `PYTHONP
 - Later 20-case probe was checked once and **not used to tune policy**. It is a local independent probe, not a formal third-party blind benchmark.
 - Paired timings: model preloaded; alternate On/Off ordering. Same-path comparisons are more meaningful than all-case means. Generation lengths still differ between modes.
 - Memory figures: sampled whole-GPU usage with 200ms interval, **not** GPU process allocation peaks; Python RSS is sampled process resident memory.
-- Streaming: safe buffering until output checked; user-visible TTFT is not measured by paired benchmark.
+- Streaming: clause-level Output Moderation before release (`stream()`); `benchmark_safe_stream.py` compares raw, clause-guarded and fully buffered first visible text.
 - 4GB: sampled low memory on 6GB device is promising but cannot establish compatibility with physical 4GB device.
 
 ## Final CUDA user-uploaded measurements (2026-12-11)
