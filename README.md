@@ -55,12 +55,13 @@ The numbers above come from a 6 GiB card. To check the 4 GiB limit itself, `cap4
 `LEAVE_MIB` (default 4096), then runs every GPU evaluation (answers, benchmark, streaming, moderation
 overhead) in what is left; any out-of-memory error fails the run. On a Colab T4:
 
-| VRAM left for the system | Finished | Used by the system (peak) | Least free during the run |
-| ---: | :---: | ---: | ---: |
-| 4,096 MiB | yes | 1,756 MiB | 2,341 MiB |
-| 3,584 MiB (a 4 GB card that also drives a display) | yes | 1,756 MiB | 1,829 MiB |
+| VRAM left for the system | Finished | Used by the system (peak) | Least free during the run | Answer eval |
+| ---: | :---: | ---: | ---: | ---: |
+| 4,096 MiB | yes | 1,756 MiB | 2,341 MiB | 27/27 |
+| 3,584 MiB (a 4 GB card that also drives a display) | yes | 1,756 MiB | 1,829 MiB | — |
 
 The peak matches the unconstrained runs (1,751 MiB local, 1,745 MiB on T4), so nothing spilled to system RAM.
+With 4,096 MiB left, the generated-answer evaluation still passed 27/27, the same as without the cap.
 This verifies memory only: speed on a physical 4 GB card will be lower than on the T4 or the RTX 3060.
 Evidence: `docs/evidence/qwen3-1.7b_vram_cap_*.json`.
 
