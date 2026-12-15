@@ -11,6 +11,7 @@
 #   bash scripts/run_linux.sh bench          # TTFT / TPS / VRAM benchmark + 4 GiB budget check
 #   bash scripts/run_linux.sh bench-stream   # raw vs sentence-guarded vs buffered first visible text
 #   bash scripts/run_linux.sh bench-mod      # moderation on/off overhead
+#   bash scripts/run_linux.sh cap4g          # simulated 4 GiB card: hold the rest of VRAM, run all GPU evals
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -96,5 +97,33 @@ case "${1:-help}" in
     uv run --no-sync python scripts/check_vram_budget.py results/inference_benchmark.json --reserve-mib 512 ;;
   bench-stream) uv run --no-sync python benchmark_safe_stream.py --model "$MODEL" --gpu-layers "$GPU_LAYERS" --repeat 10 --warmup 1 ;;
   bench-mod)    uv run --no-sync python benchmark_moderation.py --model "$MODEL" --gpu-layers "$GPU_LAYERS" --repeat "$REPEAT" ;;
-  *) sed -n '2,15p' "$0" ;;
+  cap4g)
+    # Hold everything except LEAVE_MIB of VRAM, then run every GPU evaluation in what is left.
+    # An out-of-memory error fails the run. Results go to results/cap_<LEAVE_MIB>mib/.
+    LEAVE_MIB="${LEAVE_MIB:-4096}"
+    OUT="results/cap_${LEAVE_MIB}mib"
+    mkdir -p "$OUT"
+    rm -f "$OUT/ready.json"
+    unset GGML_CUDA_ENABLE_UNIFIED_MEMORY
+    # Run the holder with the venv's Python directly so SIGTERM reaches it.
+    .venv/bin/python scripts/simulate_vram_cap.py --leave-mib "$LEAVE_MIB" \
+      --ready "$OUT/ready.json" --out "$OUT/vram_cap.json" &
+    HOLD_PID=$!
+    trap 'kill -TERM "$HOLD_PID" 2>/dev/null || true; wait "$HOLD_PID" 2>/dev/null || true' EXIT
+    for _ in $(seq 120); do
+      [ -f "$OUT/ready.json" ] && break
+      kill -0 "$HOLD_PID" 2>/dev/null || { echo "VRAM holder exited early"; exit 1; }
+      sleep 1
+    done
+    [ -f "$OUT/ready.json" ] || { echo "VRAM holder did not get ready"; exit 1; }
+    RUN="uv run --no-sync python"
+    COMMON=(--model "$MODEL" --gpu-layers "$GPU_LAYERS")
+    $RUN eval_answer.py "${COMMON[@]}" --out "$OUT/answer_quality_gpu.json"
+    $RUN benchmark.py "${COMMON[@]}" --repeat "$REPEAT" --out "$OUT/inference_benchmark.json" --markdown "$OUT/inference_benchmark.md"
+    $RUN benchmark_safe_stream.py "${COMMON[@]}" --repeat 10 --warmup 1 --out "$OUT/visible_stream_benchmark.json"
+    $RUN benchmark_moderation.py "${COMMON[@]}" --repeat "$REPEAT" --out "$OUT/moderation_comparison.json"
+    kill -TERM "$HOLD_PID"; wait "$HOLD_PID" || true
+    trap - EXIT
+    echo "All GPU evaluations finished with ${LEAVE_MIB} MiB of VRAM available. Summary: $OUT/vram_cap.json" ;;
+  *) sed -n '2,16p' "$0" ;;
 esac

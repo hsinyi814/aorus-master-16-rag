@@ -15,6 +15,7 @@ It targets a 4 GiB VRAM laptop GPU, uses llama.cpp and `uv`, and is written in p
 | Model | `bash scripts/run_linux.sh model` | download `Qwen3-1.7B-Q4_K_M.gguf` into `models/` |
 | Ask | `bash scripts/run_linux.sh ask "AM6H 的螢幕有哪些特色？"` | `.\scripts\run_windows.ps1 ask -Question "..."` |
 | Answer eval / benchmarks | `answers`, `bench`, `bench-stream`, `bench-mod` | same command names |
+| Simulated 4 GiB card | `bash scripts/run_linux.sh cap4g` | — |
 
 Colab: open `notebooks/colab_reproduce.ipynb` with a T4 runtime. `setup cuda` installs the prebuilt CUDA
 wheel in about a minute and compiles only if that fails.
@@ -51,6 +52,9 @@ Q4_K_M keeps the weights at about 1.1 GB; answers are short and grounded in evid
 loss matters little. Moderation and retrieval run on the CPU and add no VRAM.
 Colab T4 reproduces it: 1,745 MiB, 113–118 tok/s.
 The GPU numbers come from a 6 GiB card: they show the 4 GiB budget is met, not a run on 4 GB hardware.
+`cap4g` checks it directly: it holds all VRAM except 4096 MiB (`LEAVE_MIB` to change), runs every GPU
+evaluation in what is left, and fails on any out-of-memory error. It verifies memory only; speed on a
+physical 4 GB card will be lower than on the T4.
 
 ## Results
 
