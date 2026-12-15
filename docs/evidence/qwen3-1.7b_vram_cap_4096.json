@@ -1,0 +1,14 @@
+{
+  "source": "Colab T4, `LEAVE_MIB=4096 bash scripts/run_linux.sh cap4g`, 2026-12-15",
+  "gpu_total_mib": 14912,
+  "free_before_hold_mib": 14807,
+  "leave_target_mib": 4096,
+  "free_after_hold_mib": 4097,
+  "held_blocks": 42,
+  "min_free_during_run_mib": 2341,
+  "peak_used_by_system_mib": 1756,
+  "never_ran_out": true,
+  "samples": 1216,
+  "duration_s": 61.3,
+  "caveat": "Simulated cap: everything except the left-over memory was held by this process. Checks memory only; speed on a physical 4 GB card will differ. Sampling may miss short spikes, but an allocation that does not fit makes the run fail."
+}

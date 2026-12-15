@@ -46,6 +46,10 @@ and sentence ends.
 Moderation is pure Python on the CPU and adds no VRAM. Both modes share one process, so the peaks above
 cover the whole run.
 
+The same four GPU runs also finished on a Colab T4 with only 4,096 MiB of VRAM left (and again with
+3,584 MiB): peak use by the system was 1,756 MiB in both, with at least 1,829 MiB still free. See
+`cap4g` in the README and `docs/evidence/qwen3-1.7b_vram_cap_*.json`.
+
 ## 4. Quality
 
 Metrics: **exact** = action and category both match; **block** = non-ALLOW among policy cases;
